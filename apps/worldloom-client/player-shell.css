@@ -1,0 +1,138 @@
+/* The same entry screen opens a library or a single work. */
+#login-overlay {
+  overflow: auto;
+  padding: 24px 14px;
+  background:
+    radial-gradient(ellipse at 44% 21%, #234c4d66, transparent 58%),
+    radial-gradient(ellipse at 90% 84%, #19374d55, transparent 53%),
+    var(--bg);
+}
+.entry-card {
+  margin: auto;
+  width: min(492px,100%);
+  min-width: 0;
+  background: #10232b;
+  border: 1px solid #37555c;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 28px 100px #030b10b0;
+}
+.entry-landscape { height: clamp(134px,29dvh,204px); }
+.entry-landscape svg { width: 100%; height: 100%; }
+.entry-content { display: grid; gap: 14px; padding: 22px clamp(20px,5vw,34px) 30px; min-width: 0; }
+.entry-content > * { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+#entry-title {
+  text-align: center;
+  font: 700 clamp(25px,4.5vw,34px)/1.4 Georgia,"Songti SC","SimSun",serif;
+  color: #fcf3d8;
+  letter-spacing: .045em;
+}
+#entry-description { line-height: 1.75; color: #bad2d0; font-size: 14px; white-space: pre-line; }
+#player-entry { display: grid; gap: 9px; margin-top: 7px; }
+#player-entry label { font-weight: 600; font-size: 14px; color: #d7e9e3; }
+#login-username, #library-search, #login-key, #player-credential {
+  min-width: 0;
+  width: 100%;
+  padding: 12px 14px;
+  background: #0b1b22;
+  font-size: 16px;
+  user-select: text;
+}
+::placeholder { color: #86a2a8; }
+#btn-login-player {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  min-height: 46px;
+  font-size: 15px;
+}
+#entry-title:empty, #entry-status:empty, #entry-description:empty, #login-error:empty, #menu-feedback:empty,
+.entry-card:has(#game-library:not([hidden])) #entry-description { display: none; }
+#login-error, #entry-status, #menu-feedback { font-size: 13px; text-align: center; line-height: 1.7; }
+#entry-status, #menu-feedback:not(.error-text) { color: var(--accent); }
+
+.entry-card:has(#game-library:not([hidden])) { width: min(580px,100%); }
+.entry-card:has(#game-library:not([hidden])) .entry-landscape { height: clamp(86px,18dvh,140px); }
+#game-library { display: grid; gap: 10px; min-width: 0; }
+.library-head { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.library-head button { flex: none; }
+#library-name { margin-right: auto; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+#library-worlds {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+  max-height: min(45dvh,470px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 3px;
+}
+#library-worlds button {
+  display: grid;
+  grid-template-columns: 36px minmax(0,1fr) 18px;
+  align-items: center;
+  text-align: left;
+  padding: 13px 14px;
+  gap: 14px;
+  min-width: 0;
+}
+#library-worlds button:not(:hover) { background: #112c32; }
+#library-worlds .icon { color: var(--accent); }
+#library-worlds .icon:first-child { width: 36px; height: 36px; stroke-width: 2.8; color: #fed395; }
+#library-worlds strong { font-size: 16px; overflow-wrap: anywhere; }
+#library-worlds small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+#menu-overlay .modal-head { padding: 18px; gap: 14px; }
+#menu-title { font-size: 19px; margin: 0 0 3px; overflow-wrap: anywhere; }
+#menu-conn-info { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+#btn-resume-game { flex: none; font-size: 13px; min-height: 38px; }
+#menu-options { flex: 0 1 auto; display: grid; gap: 14px; padding: 18px; }
+#menu-options button { min-height: 42px; font-size: 14px; }
+#menu-worlds label { display: block; margin-bottom: 7px; font-size: 13px; color: var(--muted); }
+#menu-worlds .form-row { flex-wrap: nowrap; }
+#world-select { flex: 1; min-width: 0; font-size: 14px; min-height: 42px; background-color: #0c1f26; }
+.menu-grid, .menu-actions { display: grid; gap: 8px; }
+.menu-grid { grid-template-columns: 1fr 1fr; }
+.menu-grid button { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.menu-grid:not(:has(button:not([hidden]))) { display: none; }
+.menu-actions { grid-template-columns: repeat(auto-fit,minmax(min(108px,100%),1fr)); }
+#btn-save-game { color: var(--accent); background: #174239; border-color: #306c5e; }
+#btn-save-game:hover { background: #20574b; }
+#btn-quit-game { color: var(--warn); }
+#menu-feedback { margin: 0 18px 18px; overflow-wrap: anywhere; }
+
+@media (max-width: 440px) {
+  #login-overlay { padding-block: 14px; }
+  #world-select { font-size: 16px; }
+  #library-worlds button { grid-template-columns: 30px minmax(0,1fr) 18px; gap: 10px; padding: 12px; }
+  #library-worlds .icon:first-child { width: 30px; height: 30px; }
+  #btn-quit-game { grid-column: 1 / -1; }
+}
+@media (max-height: 520px) {
+  .entry-landscape, .entry-card:has(#game-library:not([hidden])) .entry-landscape { height: 72px; }
+  .entry-content { gap: 8px; padding-block: 14px; }
+}
+
+#login-profile:not([hidden]),#player-profile form {display:grid;gap:10px;min-width:0}
+#login-profile small,#profile-message {color:#c2d8d5;font-size:13px;line-height:1.5}
+#remember-label {display:flex;align-items:center;gap:7px;cursor:pointer}
+#login-remember {accent-color:#58cdb8}
+#player-profile {width:min(420px,90vw);color:#e8f3ed;background:#142932;border:1px solid #3d5b61;border-radius:16px;padding:24px;max-height:88dvh;overflow:auto}
+#player-profile::backdrop {background:rgb(3 14 20 / .72)}
+#player-profile h2,#player-profile p {margin:0;line-height:1.6;overflow-wrap:anywhere}
+#player-profile .form-row {display:flex;flex-wrap:wrap;gap:.5rem}
+#player-profile button {min-height:40px}

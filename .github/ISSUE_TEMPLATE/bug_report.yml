@@ -1,0 +1,48 @@
+name: 缺陷
+description: 报告可复现的 WorldLoom 行为问题
+body:
+  - type: markdown
+    attributes:
+      value: "敏感问题通过 SECURITY.md 中的私密渠道报告。请移除凭证、私密日志、真实工作区和用户数据。"
+  - type: dropdown
+    id: area
+    attributes:
+      label: 受影响的部分
+      options:
+        - 工作台与创作
+        - MCP 与角色授权
+        - 世界运行与存档
+        - 玩家端与游戏导出
+        - C++ 模块与 SDK
+        - 工坊与扩展加载
+        - 构建与安装
+        - 文档
+        - 其他或尚不确定
+    validations:
+      required: true
+  - type: textarea
+    id: object
+    attributes:
+      label: 版本和运行环境
+      description: 提供平台版本或提交、操作系统和架构。涉及扩展时附标识与版本，涉及构建时附编译器与 CMake 配置，界面问题附浏览器版本。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 从空工作区或最小合成输入开始。使用 MCP 时说明角色、工具和请求类型。
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 预期与实际结果
+      description: 说明哪个操作产生了不同的结果，以及是否影响已保存的内容。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 相关错误信息
+      description: 仅附与问题直接相关且已脱敏的片段。

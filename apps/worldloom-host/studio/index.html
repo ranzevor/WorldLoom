@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WorldLoom Studio · 织界工作台</title>
+  <link rel="icon" href="/worldloom.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/workbench.css">
+  <script type="module" src="/studio.js"></script>
+</head>
+<body>
+  <div class="studio-shell" id="studio" data-signed-in="false">
+    <header class="studio-header">
+      <button class="brand" id="studio-home" type="button" title="作品首页"><img src="/worldloom.svg" alt="" width="30" height="30"><span>WorldLoom</span></button>
+      <div class="world-picker">
+        <label for="world-select" class="sr-only">打开作品或运行世界</label>
+        <select id="world-select" disabled><option value="">选择世界</option></select><svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <button id="new-project" class="wl-icon-btn" type="button" title="新建作品" aria-label="新建作品" disabled><svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>新建</span></button>
+      </div>
+      <span id="project-state" aria-live="polite"></span>
+      <div class="studio-actions">
+        <div id="history" hidden>
+          <button id="world-undo" class="wl-icon-btn" type="button" title="撤销编辑" aria-label="撤销编辑" disabled><svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-2"/></svg></button>
+          <button id="world-redo" class="wl-icon-btn" type="button" title="重做编辑" aria-label="重做编辑" disabled><svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4 5 5-5 5m5-5H10a6 6 0 0 0 0 12h2"/></svg></button>
+        </div>
+        <span id="project-surfaces" hidden></span>
+      <button type="button" class="btn" id="btn-playtest" title="在独立窗口试玩" hidden disabled>
+          <svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>试玩</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-export-game" title="导出游戏包" hidden disabled>
+          <svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>导出</span>
+        </button>
+        <button id="btn-tools" type="button" class="tool-toggle" aria-expanded="false" aria-controls="toolbox" title="工具箱" disabled><svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM8 8V5h8v3M3 13h18M10 12v3h4v-3"/></svg><span>工具箱</span></button>
+        <button id="toggle-editor" class="wl-icon-btn" type="button" title="切换创作面板" aria-label="切换创作面板" aria-controls="world-editor-dock" aria-expanded="true"><svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM14 4v16"/></svg><span>编辑</span></button>
+        <button id="btn-open-auth" type="button" class="profile" aria-label="账户" title="账户"><svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21c0-5 3-7 8-7s8 2 8 7M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg><span id="ws-status-pill" title="连接中"></span></button>
+      </div>
+    </header>
+    <main id="panel-world" class="world-split" aria-label="世界创作">
+      <aside id="toolbox" aria-labelledby="tool-title" hidden>
+        <header class="panel-heading">
+          <button id="tool-back" class="wl-icon-btn" type="button" title="返回工具箱" aria-label="返回工具箱" hidden><svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <h2 id="tool-title">工具箱</h2>
+          <button id="tool-close" class="wl-icon-btn" type="button" aria-label="收起工具箱" title="收起工具箱"><svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </header>
+        <div id="tool-menu"></div>
+        <div id="tool-view" hidden></div>
+      </aside>
+      <section id="home" aria-label="作品首页" hidden>
+        <div id="collaboration" class="home-inner" hidden></div>
+        <div id="author-home" class="home-inner">
+          <header class="home-intro">
+            <div>
+              <span class="project-eyebrow">世界创作</span>
+              <h1>创造你的世界</h1>
+              <p>在画布上建立对象与关系，编写法则，试跑每一次改动。</p>
+            </div>
+            <img src="/island.svg" alt="">
+          </header>
+          <form id="new-world">
+            <label>作品名称<input id="new-title" type="text" maxlength="96" placeholder="未命名作品" autocomplete="off"></label>
+            <label>第一个对象<input id="first-entity" type="text" maxlength="48" placeholder="可稍后添加" autocomplete="off"></label>
+            <label>第一个属性<input id="first-field" type="text" maxlength="48" placeholder="可留空" autocomplete="off"></label>
+            <label>属性类型<select id="first-kind">
+              <option value="int">整数</option><option value="real">小数</option>
+              <option value="bool">开关</option><option value="text">文字</option>
+            </select></label>
+            <button class="btn btn-primary" id="start-blank" type="submit">创建空白作品</button>
+          </form>
+          <nav id="start-actions" aria-label="其他创作方式">
+            <button id="browse-packages" type="button">
+              <svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+              <span>已安装的世界包</span>
+            </button>
+          </nav>
+          <div id="home-editing"></div>
+          <section id="project-home" aria-label="继续创作">
+            <div class="library-heading">
+              <h2>我的作品</h2>
+              <div class="perspective-capsule" role="group" aria-label="作品列表">
+                <button type="button" class="seg-btn" id="tab-projects" aria-pressed="true">已保存</button>
+                <button type="button" class="seg-btn" id="tab-worlds" aria-pressed="false">运行世界</button>
+              </div>
+            </div>
+            <p class="library-empty" id="home-empty" hidden></p>
+            <div id="recent-projects" hidden><div class="home-list"></div></div>
+            <div id="running-worlds" hidden><div class="home-list"></div></div>
+          </section>
+        </div>
+      </section>
+        <section id="compose-readonly" aria-label="已保存的作品" hidden>
+          <span class="project-eyebrow">已保存的开局</span>
+          <h2 id="readonly-title"></h2>
+          <p id="readonly-note"></p>
+          <div id="readonly-summary"></div>
+        </section>
+      <div id="world-stage" class="wl-stage">
+        <div class="wl-viewport" id="world-viewport">
+          <canvas id="world-canvas" tabindex="0" role="application" aria-label="世界画布" aria-describedby="world-canvas-help world-selection" hidden>
+            使用方向键移动选择，或通过坐标和实体列表定位。
+          </canvas>
+          <div id="world-blank" class="wl-blank">
+            <div class="wl-blank-symbol" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M40 6 74 24 40 42 6 24zM6 36l34 18 34-18M6 48l34 18 34-18M40 42v24M28 18l34 18M52 18 18 36"/></svg></div>
+            <strong id="world-blank-title">进入织界工作台</strong>
+            <span id="world-blank-detail">登录后选择要创作的世界。</span>
+            <button id="world-blank-action" class="btn btn-primary" type="button">登录</button>
+          </div>
+          <div id="world-notice" role="alert" hidden></div>
+          <template data-editor-slot="locator"></template>
+          <div id="world-fields" hidden></div>
+          <div id="world-space" class="wl-glass" hidden>
+            <select id="world-coordinate-view" aria-label="表现方式"></select>
+            <select id="world-layer" aria-label="空间层"></select>
+            <select id="world-relation-filter" aria-label="按关系名筛选" hidden></select>
+            <button type="button" id="world-build-link" class="wl-text-btn" hidden>从选区连线</button>
+          </div>
+          <div id="world-camera" class="wl-camera wl-glass" hidden>
+            <button id="world-zoom-out" title="缩小" aria-label="缩小" type="button">−</button>
+            <output id="world-zoom-level" aria-label="缩放倍率" class="mono">100%</output>
+            <button id="world-zoom-in" title="放大" aria-label="放大" type="button">+</button>
+            <button id="world-fit" title="查看全貌" type="button">全貌</button>
+          <template data-editor-slot="camera"></template>
+          </div>
+          <template data-editor-slot="overlay"></template>
+          <div id="compare-opening" class="perspective-capsule" role="group" aria-label="比较试运行前后" hidden>
+              <button id="compose-initial" type="button" class="seg-btn" aria-pressed="false">初始</button>
+              <button id="compose-after" type="button" class="seg-btn active" aria-pressed="true">演化后</button>
+          </div>
+          <div id="world-canvas-help" class="wl-help">点选编辑 · 拖动平移或旋转 · 滚轮或双指缩放</div>
+        </div>
+
+        <div id="world-tools" class="wl-world-tools" hidden>
+          <div class="wl-selected-row">
+          <template data-editor-slot="symbol"></template>
+            <strong id="world-selection" aria-live="polite"></strong>
+            <span id="selection-state" class="mono" aria-label="当前数值" hidden></span>
+          <template data-editor-slot="selection"></template>
+            <select id="world-entity" aria-label="定位实体" hidden></select>
+            <button type="button" id="model-inspect" class="wl-text-btn" aria-controls="model-editor" hidden>查看计算</button>
+            <button type="button" id="focus-property" class="wl-text-btn" hidden>编辑属性</button>
+          </div>
+          <template data-editor-slot="tools"></template>
+          <fieldset id="world-properties" hidden>
+            <legend id="property-caption">属性</legend>
+            <div id="property-values"></div>
+            <div id="property-actions" class="wl-tool-row" hidden>
+              <button class="btn btn-primary" type="button" id="preview-properties">预览修改</button>
+              <button class="wl-text-btn" type="button" id="cancel-properties">还原输入</button>
+            </div>
+          </fieldset>
+        </div>
+        <div class="wl-timebar" id="world-timebar" hidden>
+          <div class="wl-time">
+            <span class="wl-dot"></span>
+            <strong id="world-preview-state" role="status"></strong>
+            <button id="world-visible" class="wl-text-btn" type="button" aria-controls="world-object-view" hidden>画布范围</button>
+            <button type="button" class="wl-text-btn" id="show-changes" aria-controls="world-editor-dock" hidden>查看改动</button>
+            <span id="world-clock" class="mono" title="世界内时间" hidden></span>
+            <span class="mono" id="world-time"></span>
+          </div>
+          <div id="compose-timeline" class="compose-line" role="group" aria-label="回看独立试跑" hidden>
+            <input type="range" id="compose-scrub" min="0" max="1" step="1" value="0" aria-label="试跑时间轴" aria-controls="world-canvas">
+            <span id="compose-position" class="mono"></span>
+          </div>
+          <div class="wl-transport" role="group" aria-label="独立试运行">
+            <label><input id="world-step-count" type="number" value="8" min="1" max="1000" step="1" required aria-label="试运行步数">步</label>
+            <button type="button" id="world-step" class="btn">推进</button>
+            <button type="button" id="world-play" class="btn" aria-pressed="false">连续试跑</button>
+            <button type="button" id="world-reset" class="btn" title="保留编辑，重置模拟进度">重置模拟</button>
+          </div>
+        </div>
+      </div>
+      <aside id="world-editor-dock" class="wl-dock" aria-label="创作面板" hidden>
+        <header class="wl-dock-head">
+          <strong>创作面板</strong>
+          <span id="world-origin" class="mono"></span>
+          <button id="world-refresh" type="button" class="wl-icon-btn" title="读取最新状态" aria-label="读取最新状态">
+            <svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v6h-6m5.6 0A9 9 0 0 0 4 7m-1 13v-6h6m-5.6 0A9 9 0 0 0 20 17"/></svg>
+          </button>
+          <button type="button" class="wl-icon-btn" id="dock-close" aria-label="收起创作面板"><svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </header>
+        <div class="wl-dock-body">
+          <div id="dock-editing">
+            <section id="authoring-tools" aria-label="创作 Agent 与结构化提案">
+              <div id="command-panel">
+                <div class="compose-line" id="command-actions">
+                  <label id="agent-label" for="agent-edits">结构化编辑 JSON</label>
+                  <button type="button" class="wl-text-btn" id="agent-copy" hidden>复制上下文</button>
+                  <button type="button" class="wl-text-btn" id="compose-external-toggle" aria-controls="compose-import-panel" aria-expanded="false">
+                    <svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+                    <span>导入提案</span>
+                  </button>
+                </div>
+                <div id="agent-scope" hidden></div>
+                <textarea id="agent-edits" rows="2" autocomplete="off"></textarea>
+                <div class="compose-line">
+                  <button id="agent-preview" class="btn btn-primary" type="button" title="Ctrl + Enter" disabled>预览修改</button>
+                </div>
+              </div>
+              <details id="creation-agent" class="creation-agent">
+                <summary>创作 Agent <span id="proposal-count"></span></summary>
+                <div class="agent-board">
+                  <div id="agent-conversations"></div>
+                  <div id="agent-inbox"></div>
+                  <details id="offer-receipt" class="agent-manual">
+                    <summary>查询提议处理结果</summary>
+                    <label>编号类型
+                      <select id="offer-receipt-key">
+                        <option value="offer_id">提议编号</option>
+                        <option value="request_id">我的提交请求编号</option>
+                      </select>
+                    </label>
+                    <input aria-label="编号" id="offer-receipt-value" autocomplete="off" spellcheck="false">
+                    <button id="offer-receipt-read" type="button" class="btn">读取回执</button>
+                    <div id="offer-receipt-result" class="agent-item" aria-live="polite"></div>
+                  </details>
+                  <div id="agent-target"></div>
+                  <div id="agent-builder"></div>
+                  <details class="agent-manual">
+                    <summary>结构化任务</summary>
+                    <label for="agent-task">提案、编辑、计算目标与新模型</label>
+                    <textarea id="agent-task" rows="5" spellcheck="false" autocomplete="off"></textarea>
+                    <div class="compose-line">
+                      <button class="wl-text-btn" type="button" id="agent-contract">复制任务格式</button>
+                      <button class="btn" type="button" id="agent-read">按任务规划</button>
+                    </div>
+                  </details>
+                  <div class="compose-line">
+                    <button class="wl-text-btn" type="button" id="agent-refresh">刷新提议</button>
+                    <button class="btn" type="button" id="agent-stop" hidden>停止规划</button>
+                  </div>
+                  <output id="agent-message" role="status"></output>
+                  <section id="agent-plan" aria-label="规划结果"></section>
+                </div>
+              </details>
+              <span id="catalog-status" class="wl-hint" role="status"></span>
+              <button type="button" class="wl-text-btn" id="catalog-retry" hidden>重新读取</button>
+              <div id="compose-import-panel" hidden>
+                <label for="compose-external">世界提案 JSON</label>
+                <textarea id="compose-external" rows="4" placeholder="粘贴 kind 为 blueprint 或 package 的 JSON 提案"></textarea>
+                <div class="compose-line">
+                  <button id="compose-copy-format" type="button" class="wl-text-btn">复制提案格式</button>
+                  <button id="compose-import" type="button" class="btn">导入并预览</button>
+                </div>
+              </div>
+              <div id="compose-progress" class="compose-line" hidden>
+                <span class="wl-dot"></span><span id="compose-progress-text" role="status"></span>
+                <button id="agent-cancel" type="button" class="btn">取消</button>
+              </div>
+              <div id="agent-output" role="status"></div>
+              <div id="compose-error" role="alert" hidden></div>
+            </section>
+          </div>
+          <nav id="task-switcher" aria-label="编辑内容">
+            <button data-task="settings" aria-pressed="true">设定</button>
+            <button data-task="laws" aria-pressed="false">法则</button>
+            <button data-task="models" aria-pressed="false">模型</button>
+            <button data-task="participation" aria-pressed="false">参与方式</button>
+            <button data-task="changes" aria-pressed="false">改动</button>
+          </nav>
+          <fieldset id="compose-fields" hidden>
+            <section data-pane="settings">
+              <div class="compose-line section-heading">
+                <strong>世界设定</strong><button type="button" id="compose-revert" class="wl-text-btn">恢复本次预览</button>
+              </div>
+              <div id="definition-fields"></div>
+            </section>
+            <section id="definition-laws" data-pane="laws" hidden></section>
+            <section id="definition-participation" data-pane="participation" hidden></section>
+          </fieldset>
+          <fieldset id="model-editor" aria-label="计算模型" data-pane="models" hidden></fieldset>
+          <section id="world-context" data-pane="settings" hidden>
+            <h3 id="source-title"></h3><p id="source-description" class="wl-hint"></p>
+            <p id="clock-error" role="status" class="gp-issue" hidden></p>
+            <details id="world-object-view" class="tool-record" hidden>
+              <summary>画布范围</summary>
+            </details>
+            <form id="world-clock-edit" hidden>
+              <fieldset id="world-clock-controls">
+                <label for="clock-interval">自动推进间隔（毫秒）</label>
+                <input id="clock-interval" type="number" min="0" max="86400000" step="1" required>
+                <span class="wl-hint">0 表示手动推进。试运行仍按指定步数推进。</span>
+                <div class="compose-line">
+                  <button type="submit" class="btn" id="clock-preview">预览时钟</button>
+                  <button type="button" class="wl-text-btn" id="clock-reset">还原输入</button>
+                </div>
+              </fieldset>
+            </form>
+            <div class="source-actions">
+              <button type="button" id="edit-opening" class="wl-text-btn">编辑世界定义</button>
+              <a class="wl-text-btn" href="/play/" id="link-open-client" target="_blank" rel="noopener noreferrer" title="另开玩家页，进入正式运行的世界">玩家页 ↗</a>
+            </div>
+          </section>
+          <section data-pane="settings">
+            <fieldset id="world-policy" class="wl-group" hidden>
+              <legend>环境设定</legend>
+              <div class="wl-policy-grid" id="policy-values"></div>
+            </fieldset>
+          </section>
+          <div data-pane="laws" hidden>
+          <fieldset id="world-actions" class="wl-group" hidden>
+            <legend>法则与行动</legend>
+            <label class="wl-field-list">法则<select id="world-rule"></select></label>
+            <form id="world-rule-edit" class="wl-tool-row" hidden>
+              <select id="world-operation" aria-label="要修改的法则操作"></select>
+              <input id="world-amount" aria-label="法则常量" type="text" inputmode="numeric" pattern="-?[0-9]+" required>
+              <button type="submit" class="btn">修改常量</button>
+            </form>
+            <form id="world-execute" class="wl-field-list">
+              <label>行动者<select id="world-subject" required></select></label>
+              <label>目标<select id="world-recipient"></select></label>
+              <label>行动数值<input id="world-argument" type="text" inputmode="numeric" pattern="-?[0-9]+"></label>
+              <p id="world-execute-note" class="wl-hint"></p>
+              <button type="submit" class="btn-primary" id="world-execute-action">试跑行动</button>
+            </form>
+            <div id="world-running" class="wl-field-list" aria-label="进行中的行动"></div>
+          </fieldset>
+          <fieldset id="world-steps" class="wl-group" hidden>
+            <legend>独立行动序列</legend>
+            <div id="world-spatial-actions" class="wl-field-list" hidden>
+              <label>行动者<select id="world-spatial-owner"></select></label>
+              <label>可用行为<select id="world-spatial-operation"></select></label>
+              <details class="tool-record"><summary>行动契约与写入范围</summary><pre id="world-spatial-contract"></pre></details>
+              <label>目标编号 · 可选<input id="world-spatial-target" inputmode="numeric"></label>
+              <label>行动参数 · JSON 对象<textarea id="world-spatial-arguments" rows="4" spellcheck="false"></textarea></label>
+              <button type="button" class="btn" id="world-spatial-run">试跑此行动</button>
+            </div>
+            <div class="compose-line">
+              <button type="button" id="world-input-add" class="btn">＋ 所选行动</button>
+              <button type="button" id="world-input-tick" class="btn">＋ 推进一步</button>
+            </div>
+            <label class="wl-field-list">行动顺序<textarea id="world-inputs" rows="6" spellcheck="false"></textarea></label>
+            <p class="wl-hint">从当前试运行继续。整组行动执行成功后更新画布，行动结果只留在试运行中。</p>
+            <div class="compose-line">
+              <button type="button" id="world-input-run" class="btn btn-primary">执行序列</button>
+              <button type="button" id="world-input-clear" class="wl-text-btn">清空输入</button>
+            </div>
+            <details id="world-input-results" class="tool-record" hidden></details>
+          </fieldset>
+          </div>
+          <section class="wl-group wl-changes" data-pane="changes" hidden>
+            <h3>本次改动<span class="wl-count mono" id="world-change-count">0</span></h3>
+            <ul id="world-preview-changes" class="wl-diff-list"></ul>
+            <p class="wl-hint" id="world-diff-note">改动会先在独立试运行中显示。</p>
+            <section id="simulation-result" hidden>
+              <h3>模拟结果</h3>
+              <div id="compose-outcome" hidden></div>
+            </section>
+          </section>
+        </div>
+        <footer class="wl-dock-foot" id="commit-controls">
+          <span id="commit-hint"></span>
+          <div>
+            <button id="compose-reload" type="button" class="btn" hidden>重开原作品</button>
+            <button id="compose-save-as" type="button" class="btn btn-primary" hidden>另存新作品</button>
+            <button id="world-discard" type="button" class="btn" disabled hidden>放弃</button>
+            <button id="commit-edits" type="button" class="btn btn-primary" disabled>保存作品</button>
+            <button id="compose-return" type="button" class="btn" hidden>送入原世界试运行</button>
+            <button id="compose-create" type="button" class="btn">创建运行世界</button>
+          </div>
+        </footer>
+      </aside>
+    </main>
+  </div>
+  <dialog id="starter-library" class="project-dialog" aria-labelledby="starter-title">
+    <header class="panel-heading">
+      <h2 id="starter-title">已安装的世界包</h2>
+      <button type="button" class="wl-icon-btn" id="close-library" aria-label="关闭选择">×</button>
+    </header>
+    <p class="wl-hint" role="status" id="starter-info"></p>
+    <div id="starter-choices"></div>
+  </dialog>
+  <dialog id="launch-dialog" class="project-dialog" aria-labelledby="launch-title">
+    <header class="panel-heading">
+      <h2 id="launch-title">创建运行世界</h2>
+      <button type="button" class="wl-icon-btn" id="launch-cancel" aria-label="取消创建">×</button>
+    </header>
+    <p id="launch-summary"></p>
+    <label>世界 ID（可选）<input id="new-world-id" type="text" placeholder="留空自动分配"></label>
+    <button type="button" class="btn btn-primary" id="launch-submit">确认创建</button>
+  </dialog>
+  <dialog id="world-confirm" aria-labelledby="world-confirm-title" aria-describedby="world-confirm-detail">
+    <h3 id="world-confirm-title"></h3>
+    <p id="world-confirm-detail"></p>
+    <ul id="world-confirm-changes" class="wl-diff-list"></ul>
+    <div class="form-inline">
+      <button id="world-confirm-cancel" class="btn" type="button" autofocus>取消</button>
+      <button id="world-confirm-apply" class="btn btn-primary" type="button" hidden>确认应用编辑</button>
+      <button id="world-confirm-discard" class="btn btn-danger" type="button" hidden>确认放弃</button>
+    </div>
+  </dialog>
+
+  <div id="modal-auth" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+    <div class="account-dialog modal-dialog">
+      <div class="account-landscape" aria-hidden="true">
+        <div class="brand"><img src="/worldloom.svg" alt="" width="31" height="31">WorldLoom</div>
+        <img class="island" src="/island.svg" alt="">
+      </div>
+      <form id="author-login">
+        <button type="button" id="close-auth" class="wl-icon-btn" aria-label="关闭登录" title="关闭"><svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        <div class="auth-heading"><span class="auth-symbol"><svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16 4l4 4L8 20l-5 1zM14 6l4 4M12 21h9"/></svg></span>
+          <h1 id="auth-title">进入创作工作台</h1>
+          <p id="auth-current">用工作台凭证打开你的世界。</p>
+        </div>
+        <label for="auth-token-input">宿主访问凭证</label>
+        <input id="auth-token-input" type="password" placeholder="输入工作台凭证" autocomplete="off" required>
+        <details class="auth-help"><summary>在哪里找到凭证？</summary>
+          <p>从本次启动的作者凭证文件中复制 <code>author_token</code>。未指定文件时，在系统临时目录中打开终端提示的文件。重新启动后请使用新凭证。</p>
+        </details>
+        <div id="auth-modal-status" role="alert"></div>
+        <button class="btn btn-primary" id="btn-auth-login-token" type="submit">登录工作台 <svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        <button class="wl-text-btn" id="btn-auth-logout" type="button" hidden>退出当前账户</button>
+        <button class="wl-text-btn" type="button" id="btn-save-disk" hidden>保存工作台与运行世界到本机</button>
+        <a class="play-link" id="login-play" href="/play/" target="_blank" rel="noopener noreferrer"><svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> 前往游玩大厅</a>
+      </form>
+    </div>
+  </div>
+  <dialog id="opening-confirm" class="project-dialog" aria-labelledby="opening-title">
+    <h2 id="opening-title">选择开局</h2>
+    <p id="opening-note"></p>
+    <form method="dialog" class="form-inline">
+      <button class="btn" value="cancel">取消</button>
+      <button id="opening-review" class="btn" value="review" autofocus>查看改动</button>
+      <button id="opening-adopted" class="btn btn-primary" value="adopted">使用已采用的开局</button>
+    </form>
+  </dialog>
+  <dialog id="export-dialog" class="project-dialog" aria-labelledby="export-title">
+    <div class="panel-heading">
+      <h2 id="export-title">导出游戏</h2>
+      <button class="wl-icon-btn" type="button" id="export-close" aria-label="关闭导出">×</button>
+    </div>
+    <h3 id="export-name"></h3>
+    <p id="export-origin"></p>
+    <fieldset id="export-platforms">
+      <legend class="sr-only">选择运行平台</legend>
+      <label><input type="radio" id="export-desktop" value="desktop" name="export-target" checked>
+        <svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>
+        <span><strong>独立游戏包</strong><small>在电脑上启动这款游戏</small></span>
+      </label>
+      <label><input type="radio" id="export-web" value="web" name="export-target">
+        <svg class="wl-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c6 6 6 12 0 18-6-6-6-12 0-18Z"/></svg>
+        <span><strong>网页游戏包</strong><small>部署后通过浏览器游玩</small></span>
+      </label>
+      <label for="export-system">运行系统<select id="export-system"></select></label>
+      <small id="export-system-info"></small>
+    </fieldset>
+    <p id="export-status" role="status"></p>
+    <button type="button" id="export-download" class="btn btn-primary">下载 ZIP</button>
+  </dialog>
+  <aside id="trial-status" aria-label="隔离试玩" hidden>
+    <strong id="playtest-title"></strong>
+    <span id="playtest-status" role="status"></span>
+    <a href="#" target="_blank" rel="noopener noreferrer" class="wl-text-btn" id="trial-window" hidden>打开试玩</a>
+    <button class="btn" type="button" id="playtest-close">结束试玩</button>
+  </aside>
+  <div id="studio-toast" class="studio-toast" role="status" hidden></div>
+  <dialog class="edge-dialog" id="edge-dialog" aria-labelledby="edge-heading">
+    <form id="edge-edit" class="tool-stack">
+      <h2 id="edge-heading">建立开局关系</h2>
+      <p id="edge-ends"></p>
+      <label>关系名称<input id="edge-name" type="text" list="edge-labels" maxlength="96" required autocomplete="off" /></label>
+      <datalist id="edge-labels"></datalist>
+      <label id="edge-operation" hidden>操作<select id="edge-op"><option value="connect">建立关系</option><option value="disconnect">结束关系</option></select></label>
+      <div class="compose-line">
+        <label>生效延迟<input id="edge-delay" type="number" min="0" value="0" step="1" required /></label>
+        <label>有效时长<input id="edge-duration" type="number" min="1" step="1" placeholder="留空表示无期限" /></label>
+      </div>
+      <div class="compose-line">
+        <button id="edge-reverse" type="button" class="wl-text-btn">交换方向</button>
+        <button id="edge-cancel" type="button" class="btn">取消</button>
+        <button type="submit" class="btn btn-primary">生成提案</button>
+      </div>
+      <p class="gp-issue" id="edge-issue" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>

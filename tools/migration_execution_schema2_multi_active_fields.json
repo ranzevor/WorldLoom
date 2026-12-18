@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "source_rule": {
+    "id_hex": "72",
+    "version": 1,
+    "content_fingerprint": 201
+  },
+  "source_actor": 41,
+  "source_rule_id": 11,
+  "second_start_request_id": 103,
+  "second_start_parameters_hex": "7300ff",
+  "second_start_action_id": 3,
+  "source_active_ids": [
+    1,
+    3
+  ],
+  "source_default_rule_version": 1,
+  "exact_source_historical_rule_version": 2,
+  "scenes": [
+    {
+      "scenario": 1,
+      "states": [
+        3
+      ]
+    },
+    {
+      "scenario": 2,
+      "states": [
+        3,
+        5
+      ]
+    },
+    {
+      "scenario": 3,
+      "states": [
+        7
+      ],
+      "requested_time": -16
+    }
+  ],
+  "expected_budgets": [
+    {
+      "name": "options-evolution",
+      "base_entries_with_manual": 65,
+      "dynamic_typed_entries": 42,
+      "total_result_entries_with_manual": 107,
+      "total_typed_bytes": 3610
+    },
+    {
+      "name": "options-equal",
+      "base_entries_with_manual": 73,
+      "dynamic_typed_entries": 32,
+      "total_result_entries_with_manual": 105,
+      "total_typed_bytes": 3276
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+:root {
+  color-scheme: dark;
+  --bg: #09151b;
+  --glass: rgba(10, 28, 34, .86);
+  --glass-strong: rgba(13, 30, 37, .97);
+  --border: rgba(175, 224, 211, .19);
+  --border-hi: #70d4b9;
+  --text: #eff9f6;
+  --muted: #a2bdc0;
+  --accent: #84e8c3;
+  --accent-strong: #175044;
+  --danger: #ef4444;
+  --warn: #f1c181;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+[hidden], .symbols, .entering > :not(#login-overlay,script) { display: none !important; }
+.icon { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; flex: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .5; cursor: default; }
+kbd { font: 11px ui-monospace, monospace; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 2px 4px; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  user-select: none;
+}
+
+#viewport-root {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+}
+
+select, input, button, textarea {
+  font: inherit;
+  color: var(--text);
+  background: #1b333a;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 11px;
+}
+button {
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+}
+button:enabled:hover { background: #2c4e52; border-color: var(--border-hi); }
+button:enabled:active { transform: scale(0.98); }
+button.primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: #0c2b25;
+  font-weight: 700;
+}
+button.primary:enabled:hover { background: #a2f4d6; border-color: transparent; }
+.game-slot { display: contents; }
+
+/* Game and agent controls */
+#hud-right {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  z-index: 22;
+}
+.hud-top-actions {
+  display: flex;
+  gap: 6px;
+}
+.icon-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 10px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  color: #f1f5f9;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+.icon-pill.active, .icon-pill[aria-expanded=true] { color: var(--accent); background: #113d36; border-color: #579988; }
+
+/* Toast */
+#toast-stack {
+  position: fixed;
+  bottom: 88px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 45;
+  pointer-events: none;
+}
+.toast {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  border-radius: 10px;
+  padding: 8px 13px;
+  font-size: 12px;
+  max-width: 320px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.toast.error { border-color: var(--danger); color: #fecaca; }
+
+/* Overlays & Modals */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 18, 0.68);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+.overlay.visible { display: flex; }
+
+.error-text { font-size: 12px; color: #fca5a5; min-height: 16px; }
+
+.modal-card {
+  width: min(860px, 94vw);
+  max-height: 86vh;
+  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+}
+.modal-card.narrow { width: min(440px, 92vw); }
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-body { padding: 15px 16px; overflow-y: auto; flex: 1; }
+
+.form-col { display: flex; flex-direction: column; gap: 10px; }
+.form-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+/* The game keeps rendering behind this panel, including during delegation. */
+#play-agent {
+  position: fixed;
+  right: 14px;
+  top: 60px;
+  bottom: auto;
+  width: min(346px,calc(100vw - 28px));
+  max-height: calc(100dvh - 78px);
+  z-index: 40;
+  background: var(--glass-strong);
+  border: 1px solid #37545a;
+  border-radius: 16px;
+  box-shadow: 0 14px 40px #07121570;
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+.agent-header, .agent-row, .agent-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.agent-header {
+  min-height: 49px;
+  padding: 6px 10px 6px 16px;
+  font-size: 15px;
+  border-bottom: 1px solid var(--border);
+}
+.agent-header > svg { width: 21px; height: 21px; color: var(--accent); }
+#play-agent.takeover { border-color: #c99256; }
+.takeover .agent-header > svg, .takeover .agent-header strong { color: var(--warn); }
+button.bare {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  padding: 8px;
+}
+button.bare:enabled:hover { background: #ffffff12; color: var(--text); }
+#btn-agent-refresh { margin-left: auto; }
+.agent-body {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#play-agent p { margin: 0; line-height: 1.65; overflow-wrap: anywhere; }
+#play-agent-intro { color: #cedfdd; }
+.agent-identity { justify-content: space-between; }
+#agent-name { overflow-wrap: anywhere; }
+#agent-position { color: var(--muted); font: 12px ui-monospace,monospace; white-space: nowrap; }
+#btn-agent-cancel { color: var(--warn); }
+#play-agent-notice { user-select: text; font-size: 12px; }
+#play-agent-notice:not(.error-text) { color: var(--accent); }
+#play-agent-notice:empty { display: none; }
+.agent-footer { border-top: 1px solid var(--border); padding: 5px 8px; }
+#btn-agent-takeover { width: 100%; padding: 9px; }
+#btn-agent-reclaim {
+  position: fixed;
+  left: 50%;
+  bottom: 106px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  background: #382a1b;
+  border-color: #be955e;
+  color: var(--warn);
+  box-shadow: 0 8px 18px #09131355;
+  border-radius: 12px;
+  font-size: 13px;
+  white-space: nowrap;
+  z-index: 35;
+}
+#btn-agent-reclaim:hover { background: #503b23; }
+#btn-agent-reclaim:active { transform: translateX(-50%) scale(.98); }
+#btn-agent-reclaim strong { color: #ffdfb1; }
+#btn-agent-reclaim kbd { color: #ebce9d; }
+#agent-consent {
+  width: min(384px,calc(100vw - 32px));
+  background: #122930;
+  border: 1px solid #48605f;
+  padding: 22px;
+  border-radius: 16px;
+  color: var(--text);
+  box-shadow: 0 20px 90px #01090791;
+}
+#agent-consent::backdrop { background: #030d13a6; backdrop-filter: blur(5px); }
+#agent-consent h2 { font-size: 18px; margin: 0; }
+#agent-consent p { font-size: 14px; color: #cadfda; line-height: 1.7; margin: 14px 0 20px; }
+#agent-consent form { justify-content: end; font-size: 14px; }
+#agent-consent button { padding: 9px 14px; }
+
+@media (max-width: 955px) {
+  #play-agent:not([hidden]) + #btn-agent-reclaim { display: none; }
+  .icon-pill { min-width: 38px; padding: 8px; }
+  .icon-pill:not(#btn-play-agent) span { display: none; }
+}
+@media (max-width: 640px) {
+  #hud-right { right: 9px; top: 9px; }
+  .hud-top-actions { gap: 4px; }
+  .icon-pill { min-width: 36px; }
+  #btn-play-agent span { display: none; }
+  #btn-play-agent::after { content: "AI"; }
+  #toast-stack { right: 8px; }
+  .toast { max-width: calc(100vw - 16px); }
+  #play-agent { top: 54px; right: 9px; width: min(346px,calc(100vw - 18px)); max-height: calc(100dvh - 64px); }
+  #btn-agent-reclaim { bottom: 90px; }
+}
+@media (max-width: 360px) {
+  #btn-play-agent::after { content: none; }
+}
+@media (max-height: 520px) {
+  .agent-header { min-height: 40px; }
+  .agent-body { gap: 8px; padding: 10px; }
+}
+
+#agent-travel ol { max-height:24dvh; overflow:auto; margin:0 0 8px; padding-inline-start:22px; line-height:1.65; }
+#agent-travel button+button { margin:4px; }
+
+#agent-delegation:not([hidden]) {display:grid;gap:.6rem;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);padding-top:.8rem}
+#agent-queue {padding-left:1.45rem;overflow-wrap:anywhere;max-height:10rem;overflow:auto}
+#agent-queue li {font-size:.82rem;margin-bottom:.35rem}
+#agent-queue button {margin-inline-start:.6rem}
+#agent-assignment {font-size:.8rem;font-variant-numeric:tabular-nums;line-height:1.5}
+#agent-limits:not([hidden]) {margin:0;padding:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;min-width:0}
+#agent-limits label {font-size:.8rem;min-width:0}
+#agent-limits input {min-width:0;width:100%}
+#agent-delegate {grid-column:1/-1}
+
+#agent-limits .agent-row {grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#agent-delegation .agent-row {flex-wrap:wrap}
+#agent-history, #agent-pending-goals {font-size:.82rem;line-height:1.55;overflow-wrap:anywhere}
+#agent-history summary,#agent-pending-goals summary {cursor:pointer;padding:.3rem 0}
+#agent-history pre,#agent-pending-goals pre {white-space:pre-wrap;word-break:break-word;max-height:15rem;overflow:auto}
+#agent-receipts {max-height:36vh;overflow:auto}
+
+#agent-pass {font-size:.83rem;line-height:1.5;overflow-wrap:anywhere;max-width:100%}
+#agent-pass summary {cursor:pointer;padding:.3rem 0}
+#agent-pass label {display:grid;gap:.22rem;min-width:0}
+#agent-pass form:not([hidden]),#agent-pass-fields,#agent-pass-value:not([hidden]) {display:grid;gap:.52rem}
+#agent-pass-fields {padding:0;border:0;margin:.4rem 0;min-width:0}
+#agent-pass input,#agent-pass select {font:inherit;min-width:0;box-sizing:border-box;width:100%;padding:.38rem .55rem;color:inherit;background:rgba(12,18,24,.7);border:1px solid currentColor;border-radius:.5rem}
+#agent-pass output {display:block}
+#agent-pass .agent-row {flex-wrap:wrap}
+
+#agent-command-parameters .action-inputs:not([hidden]) { display:grid;gap:8px }
+#agent-command-contract { max-height:28dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.4 monospace }
+#agent-cell-count,#agent-command-source { font-size:12px;line-height:1.5;color:#b1cbc8;margin:0 }
+#agent-cell-count:empty,#agent-command-source:empty { display:none }

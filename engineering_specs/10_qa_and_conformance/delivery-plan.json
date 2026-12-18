@@ -1,0 +1,634 @@
+{
+  "schema": "worldloom.delivery-plan/1",
+  "product": "WorldLoom",
+  "release": "0.1.0",
+  "development_version": "0.0.0",
+  "platforms": [
+    "windows-x86_64",
+    "linux-x86_64"
+  ],
+  "language": "C++20",
+  "coverage": "all_current_design",
+  "presentation": "original_clients_and_general_author_workbench",
+  "third_party_policy": "license_compatible_components_and_implementations",
+  "milestones": [
+    {
+      "id": "M0",
+      "name": "固定实施基线",
+      "requires": [],
+      "state": "partial"
+    },
+    {
+      "id": "M1",
+      "name": "统一定义与公共接口",
+      "requires": [
+        "M0"
+      ],
+      "state": "partial"
+    },
+    {
+      "id": "M2",
+      "name": "规模化运行与持久化",
+      "requires": [
+        "M1"
+      ],
+      "state": "partial"
+    },
+    {
+      "id": "M3",
+      "name": "共同服务基础",
+      "requires": [
+        "M2"
+      ],
+      "state": "partial"
+    },
+    {
+      "id": "M4",
+      "name": "创作、MCP 与工作台",
+      "requires": [
+        "M3"
+      ],
+      "state": "partial"
+    },
+    {
+      "id": "M5",
+      "name": "模型执行与 Agent 扩展",
+      "requires": [
+        "M4"
+      ],
+      "state": "partial"
+    },
+    {
+      "id": "M6",
+      "name": "世界语义与持续演化",
+      "requires": [
+        "M5"
+      ],
+      "state": "partial"
+    },
+    {
+      "id": "M7",
+      "name": "平台前置验收",
+      "requires": [
+        "M6"
+      ],
+      "state": "partial"
+    },
+    {
+      "id": "M9",
+      "name": "综合验收与发行",
+      "requires": [
+        "M7"
+      ],
+      "state": "planned"
+    }
+  ],
+  "areas": {
+    "platform": {
+      "name": "平台组合与独立应用",
+      "owner": "platform",
+      "entrypoints": [
+        "src/package/include/worldloom/package/definition_runtime.hpp",
+        "apps/worldloom-host/hosted_workbench.cpp"
+      ],
+      "scenario_groups": [
+        "EX-CREATE",
+        "EX-SERVICE",
+        "EX-COMPAT"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果"
+    },
+    "definitions": {
+      "name": "定义、类与公共接口",
+      "owner": "platform",
+      "entrypoints": [
+        "src/kernel/include/worldloom/kernel/definition_catalog.hpp",
+        "src/narrative/include/worldloom/narrative/field_class.hpp"
+      ],
+      "scenario_groups": [
+        "EX-CREATE",
+        "EX-API"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果"
+    },
+    "runtime": {
+      "name": "世界状态、规则与增量采用",
+      "owner": "platform",
+      "entrypoints": [
+        "src/kernel/include/worldloom/kernel/world_runtime.hpp",
+        "src/kernel/include/worldloom/kernel/world_relations.hpp",
+        "src/kernel/include/worldloom/kernel/branch_history_lifecycle_service.hpp"
+      ],
+      "scenario_groups": [
+        "EX-COMMIT",
+        "EX-LIFECYCLE",
+        "EX-MODEL"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果"
+    },
+    "models": {
+      "name": "模型契约、执行器与扩展开发",
+      "owner": "platform",
+      "entrypoints": [
+        "src/package/include/worldloom/package/native_model_definition.hpp",
+        "src/package/include/worldloom/package/model_execution_service.hpp",
+        "src/package/include/worldloom/package/agent_extension_service.hpp",
+        "src/package/include/worldloom/package/world_model_registry.hpp",
+        "src/package/include/worldloom/package/wasm_sandbox.hpp",
+        "src/package/include/worldloom/package/evolution_and_solver_service.hpp",
+        "src/kernel/include/worldloom/kernel/query_reuse_retention_service.hpp"
+      ],
+      "scenario_groups": [
+        "EX-MODEL",
+        "EX-EXEC",
+        "EX-CREATE",
+        "EX-LEARN",
+        "EX-REUSE"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果"
+    },
+    "adoption": {
+      "name": "分类采用、审核与政策",
+      "owner": "platform",
+      "entrypoints": [
+        "src/package/include/worldloom/package/adoption_policy_service.hpp",
+        "src/package/include/worldloom/package/evolution_and_solver_service.hpp"
+      ],
+      "scenario_groups": [
+        "EX-POLICY",
+        "EX-EVOLVE"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果",
+      "contract_entrypoints": [
+        "engineering_specs/02_architecture_and_icd/schemas/worldloom-common-v1.schema.json",
+        "docs/design/08-narrative-llm-system.md"
+      ]
+    },
+    "tasks": {
+      "name": "意图、任务、目标与预算",
+      "owner": "platform",
+      "entrypoints": [
+        "src/core/include/worldloom/core/service_operations.hpp",
+        "src/package/include/worldloom/package/evolution_and_solver_service.hpp"
+      ],
+      "scenario_groups": [
+        "EX-GOAL",
+        "EX-BUDGET"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果",
+      "contract_entrypoints": [
+        "engineering_specs/02_architecture_and_icd/schemas/worldloom-common-v1.schema.json",
+        "docs/design/11-command-and-creator-system.md"
+      ]
+    },
+    "authoring": {
+      "name": "作者服务与工作台",
+      "owner": "platform",
+      "entrypoints": [
+        "src/package/include/worldloom/package/authoring_workbench_service.hpp",
+        "apps/worldloom-host/authoring_composer.cpp"
+      ],
+      "scenario_groups": [
+        "EX-CREATE",
+        "EX-SERVICE",
+        "EX-API"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果",
+      "contract_entrypoints": [
+        "engineering_specs/02_architecture_and_icd/schemas/worldloom-common-v1.schema.json",
+        "docs/design/12-mod-plugin-world-package.md"
+      ]
+    },
+    "mcp": {
+      "name": "MCP 协议与工具",
+      "owner": "platform",
+      "entrypoints": [
+        "src/external/include/worldloom/external/mcp_bridge_service.hpp",
+        "engineering_specs/07_layer_x_external_lld/07_MCP_EXTERNAL_AGENT_BRIDGE_LLD.md"
+      ],
+      "scenario_groups": [
+        "EX-API",
+        "EX-CREATE",
+        "EX-EXEC"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果"
+    },
+    "services": {
+      "name": "身份授权、操作与实例服务",
+      "owner": "platform",
+      "entrypoints": [
+        "src/core/include/worldloom/core/service_operations.hpp",
+        "src/package/include/worldloom/package/compatibility_report_service.hpp",
+        "apps/worldloom-host/world_exchange.cpp"
+      ],
+      "scenario_groups": [
+        "EX-API",
+        "EX-SERVICE",
+        "EX-POLICY",
+        "EX-BUDGET",
+        "EX-DELIVERY"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果",
+      "contract_entrypoints": [
+        "engineering_specs/02_architecture_and_icd/schemas/worldloom-common-v1.schema.json",
+        "docs/design/14-server-and-network.md"
+      ]
+    },
+    "history": {
+      "name": "时间、分支、历史及重算",
+      "owner": "platform",
+      "entrypoints": [
+        "src/kernel/include/worldloom/kernel/world_migration.hpp",
+        "src/kernel/include/worldloom/kernel/world_branch_origins.hpp",
+        "src/kernel/include/worldloom/kernel/branch_history_lifecycle_service.hpp"
+      ],
+      "scenario_groups": [
+        "EX-BRANCH",
+        "EX-HISTORY"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果"
+    },
+    "cognition": {
+      "name": "角色、行动、知识与控制",
+      "owner": "platform",
+      "entrypoints": [
+        "src/narrative/include/worldloom/narrative/epistemic_belief_graph.hpp",
+        "src/narrative/include/worldloom/narrative/goap_action_planner.hpp",
+        "src/narrative/include/worldloom/narrative/actor_control_handoff_service.hpp"
+      ],
+      "scenario_groups": [
+        "EX-CREATE",
+        "EX-CONTROL",
+        "EX-LIFECYCLE"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果"
+    },
+    "materialization": {
+      "name": "表示、精度、因果与查询",
+      "owner": "platform",
+      "entrypoints": [
+        "src/kernel/include/worldloom/kernel/state_derivation.hpp",
+        "src/kernel/include/worldloom/kernel/query_reuse_retention_service.hpp"
+      ],
+      "scenario_groups": [
+        "EX-MODEL",
+        "EX-QUERY",
+        "EX-CREATE"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果"
+    },
+    "observation": {
+      "name": "观察、表现与订阅",
+      "owner": "platform",
+      "entrypoints": [
+        "src/sensory/include/worldloom/sensory/world_observation_bridge.hpp",
+        "src/kernel/include/worldloom/kernel/world_presentation.hpp",
+        "src/sensory/include/worldloom/sensory/subscription_delivery_service.hpp",
+        "apps/worldloom-runtime/blueprint_play.cpp"
+      ],
+      "scenario_groups": [
+        "EX-CREATE",
+        "EX-DELIVERY",
+        "EX-QUERY"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果"
+    },
+    "persistence": {
+      "name": "持久化、冷恢复与数据保留",
+      "owner": "platform",
+      "entrypoints": [
+        "src/kernel/include/worldloom/kernel/world_persistence.hpp",
+        "src/kernel/include/worldloom/kernel/wal_persistence.hpp",
+        "src/kernel/include/worldloom/kernel/query_reuse_retention_service.hpp"
+      ],
+      "scenario_groups": [
+        "EX-API",
+        "EX-RETENTION",
+        "EX-BRANCH"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果"
+    },
+    "external": {
+      "name": "跨世界连接与外部实际操作",
+      "owner": "platform",
+      "entrypoints": [
+        "src/external/include/worldloom/external/sharding_2pc_handoff.hpp",
+        "apps/worldloom-host/world_exchange.cpp"
+      ],
+      "scenario_groups": [
+        "EX-EXTERNAL",
+        "EX-SERVICE"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果"
+    },
+    "compatibility": {
+      "name": "语义兼容与迁移",
+      "owner": "platform",
+      "entrypoints": [
+        "src/package/include/worldloom/package/world_package_installable_bundle.hpp",
+        "apps/worldloom-host/world_exchange.cpp",
+        "apps/worldloom-host/host_storage.cpp"
+      ],
+      "scenario_groups": [
+        "EX-COMPAT",
+        "EX-API"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果"
+    },
+    "diagnostics": {
+      "name": "来源解释与异常恢复",
+      "owner": "platform",
+      "entrypoints": [
+        "src/observability/include/worldloom/observability/metrics_telemetry.hpp",
+        "src/package/include/worldloom/package/evolution_and_solver_service.hpp"
+      ],
+      "scenario_groups": [
+        "EX-MODEL",
+        "EX-API",
+        "EX-RETENTION"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果"
+    },
+    "delivery": {
+      "name": "实施映射与发行门槛",
+      "owner": "platform",
+      "entrypoints": [
+        "docs/RELEASE.md"
+      ],
+      "scenario_groups": [
+        "EX-API"
+      ],
+      "acceptance": "执行关联设计场景的正常、拒绝、边界与恢复输入，核对公开入口和实际结果"
+    }
+  },
+  "document_areas": {
+    "00": "delivery",
+    "01": "platform",
+    "02": "platform",
+    "03": "runtime",
+    "04": "definitions",
+    "05": "materialization",
+    "06": "runtime",
+    "07": "models",
+    "08": "adoption",
+    "09": "cognition",
+    "10": "observation",
+    "11": "tasks",
+    "12": "authoring",
+    "13": "mcp",
+    "14": "services",
+    "15": "persistence",
+    "16": "diagnostics",
+    "17": "services",
+    "18": "delivery",
+    "19": "delivery",
+    "20": "definitions",
+    "21": "history",
+    "22": "cognition",
+    "23": "materialization",
+    "24": "runtime",
+    "25": "runtime",
+    "26": "external",
+    "27": "compatibility",
+    "28": "delivery",
+    "29": "observation",
+    "30": "delivery",
+    "31": "delivery",
+    "32": "persistence"
+  },
+  "scenario_areas": {
+    "CREATE": "authoring",
+    "EVOLVE": "adoption",
+    "SERVICE": "services",
+    "MODEL": "models",
+    "GOAL": "tasks",
+    "COMPAT": "compatibility",
+    "POLICY": "adoption",
+    "BRANCH": "history",
+    "EXTERNAL": "external",
+    "CONTROL": "cognition",
+    "BUDGET": "tasks",
+    "REUSE": "models",
+    "DELIVERY": "observation",
+    "RETENTION": "persistence",
+    "LEARN": "models",
+    "EXEC": "models",
+    "HISTORY": "history",
+    "QUERY": "materialization",
+    "LIFECYCLE": "runtime",
+    "COMMIT": "runtime",
+    "API": "services"
+  },
+  "reference_catalogs": [],
+  "performance": {
+    "rounds": 5,
+    "warmup_seconds": 300,
+    "sample_seconds": 1800,
+    "soak_seconds": 86400,
+    "aggregation": "median_of_matching_per_round_statistics",
+    "maximum_ratio_percent": 110,
+    "metrics": [
+      "simulation_step_p95_ns",
+      "interaction_p95_ns",
+      "interaction_p99_ns",
+      "peak_resident_bytes",
+      "save_duration_ns",
+      "cold_restore_duration_ns"
+    ],
+    "additional_conditions": [
+      "original_realtime_cadence",
+      "no_persistent_queue_backlog"
+    ],
+    "match_fields": [
+      "hardware",
+      "os",
+      "game",
+      "seed",
+      "world_options",
+      "content_packages",
+      "view_distance",
+      "simulation_distance",
+      "players",
+      "input_trace",
+      "persistence_boundary"
+    ],
+    "profiles": [],
+    "workloads": [
+      "exploration",
+      "dense_computation",
+      "bulk_generation",
+      "save_and_restore",
+      "disconnect_and_reconnect"
+    ],
+    "measurement_state": "pending",
+    "comparison_reference": "pre_fix_worldloom_same_machine",
+    "profile_origin": "按实际作品指定相同的定义、资源版本、种子、视距、输入和设备。"
+  },
+  "standards": {
+    "adoption_source": "docs/GOVERNANCE.md",
+    "execution_source": "current user AGENTS.md",
+    "required_records": [
+      "source_identity",
+      "applicable_clauses",
+      "compatibility",
+      "third_party_materials",
+      "validation_results"
+    ]
+  },
+  "existing_evidence": [],
+  "acceptance_records": {
+    "EX-COMPAT-01": {
+      "state": "verified",
+      "requirement_content_id": "sha256:76eac9fbf14edf4f9c49f3c83305372472ab7ad63357f5a74e7f3e0afdeeb4dc",
+      "verified_scope": "EX-COMPAT-01 同名字段不同 semantic meaning 引用区分满足与待适配状态",
+      "evidence": [
+        {
+          "path": "tests/unit/test_capability_contract.cpp",
+          "content_id": "sha256:3ea1674fee04dcd8b7a86affea542b33acceec5967623c84dcbd4fadc5829663"
+        }
+      ],
+      "source_identities": [
+        {
+          "path": "src/package/include/worldloom/package/capability_contract.hpp",
+          "content_id": "sha256:b539cce6461f11d9acf085d2ba9ba8c966be141b59402be304d829ae3c4a2beb"
+        }
+      ]
+    },
+    "EX-COMPAT-02": {
+      "state": "verified",
+      "requirement_content_id": "sha256:949ff48b640cb1cd18d31f237b878c029d7833d21998991a21feabbd8a9e1d28",
+      "verified_scope": "EX-COMPAT-02 有方向输入域逆变与输出域协变检查",
+      "evidence": [
+        {
+          "path": "tests/unit/test_capability_contract.cpp",
+          "content_id": "sha256:3ea1674fee04dcd8b7a86affea542b33acceec5967623c84dcbd4fadc5829663"
+        }
+      ],
+      "source_identities": [
+        {
+          "path": "src/package/include/worldloom/package/capability_contract.hpp",
+          "content_id": "sha256:b539cce6461f11d9acf085d2ba9ba8c966be141b59402be304d829ae3c4a2beb"
+        }
+      ]
+    },
+    "EX-COMPAT-03": {
+      "state": "verified",
+      "requirement_content_id": "sha256:a70d7f3eeb2bd2e5894ecd23bfa9ceaa3a8bd846aa0c294cc9bd4369fc9c5406",
+      "verified_scope": "EX-COMPAT-03 仿射缩放、整数格点量化条件及运行时越界拦截",
+      "evidence": [
+        {
+          "path": "tests/unit/test_capability_contract.cpp",
+          "content_id": "sha256:3ea1674fee04dcd8b7a86affea542b33acceec5967623c84dcbd4fadc5829663"
+        }
+      ],
+      "source_identities": [
+        {
+          "path": "src/package/include/worldloom/package/capability_contract.hpp",
+          "content_id": "sha256:b539cce6461f11d9acf085d2ba9ba8c966be141b59402be304d829ae3c4a2beb"
+        },
+        {
+          "path": "src/package/include/worldloom/package/native_model_definition.hpp",
+          "content_id": "sha256:33623a92a2e10ff6cd3576db547b13bee620f1bfaea1b0c4e6c51dec0119d2a1"
+        }
+      ]
+    },
+    "EX-COMPAT-04": {
+      "state": "verified",
+      "requirement_content_id": "sha256:0f94a929f272260c3ac12fb2079b586c86d0503266ef2bcf525b4e87a8fd2834",
+      "verified_scope": "EX-COMPAT-04 多段映射十进制绝对误差上界累计与 0.08<=0.10 / 0.12>0.10 判定",
+      "evidence": [
+        {
+          "path": "tests/unit/test_capability_contract.cpp",
+          "content_id": "sha256:3ea1674fee04dcd8b7a86affea542b33acceec5967623c84dcbd4fadc5829663"
+        }
+      ],
+      "source_identities": [
+        {
+          "path": "src/package/include/worldloom/package/capability_contract.hpp",
+          "content_id": "sha256:b539cce6461f11d9acf085d2ba9ba8c966be141b59402be304d829ae3c4a2beb"
+        }
+      ]
+    },
+    "EX-COMPAT-09": {
+      "state": "verified",
+      "requirement_content_id": "sha256:dde3a53f567daccd5086d38bcf78bd7c4e51ae338adb152efd80777d914ff54b",
+      "verified_scope": "EX-COMPAT-09 SemVer 目录约束求解、菱形回溯、无环选版、升级处置及依赖锁生成",
+      "evidence": [
+        {
+          "path": "tests/unit/test_compatibility_resolver.cpp",
+          "content_id": "sha256:e4c526ec5050df391ef81c93fef240bad268d292ce179472ac9a9cc5a5cedb9b"
+        }
+      ],
+      "source_identities": [
+        {
+          "path": "src/package/include/worldloom/package/compatibility_resolver.hpp",
+          "content_id": "sha256:fb2e65fc9584ff8b763d5eb5b948c0ba880becc7a0e8c3cb8ca33460dce8e8f7"
+        }
+      ]
+    }
+  },
+  "delivery_specification": "engineering_specs/10_qa_and_conformance/delivery-requirements.json",
+  "release_acceptance": {
+    "state": "pending"
+  },
+  "delivery_records": {
+    "M1.composition": {
+      "state": "verified",
+      "deliverable_content_id": "sha256:2a8bac24a1676f7cf1ccfb448810ad86b539d4b3c8884297ae7a2d73095f9dc3",
+      "verified_scope": "有方向标量能力契约、仿射映射十进制误差累计、输入输出边界守卫、SemVer 依赖求解、升级处置策略及原生模型编译绑定在 Windows 宿主通过",
+      "evidence": [
+        {
+          "path": "tests/unit/test_capability_contract.cpp",
+          "content_id": "sha256:3ea1674fee04dcd8b7a86affea542b33acceec5967623c84dcbd4fadc5829663"
+        },
+        {
+          "path": "tests/unit/test_capability_allocation.cpp",
+          "content_id": "sha256:fc063c875535b48e2d1c599fb254071aab7538e2284467619e1a16d63895dc8c"
+        },
+        {
+          "path": "tests/unit/test_compatibility_resolver.cpp",
+          "content_id": "sha256:e4c526ec5050df391ef81c93fef240bad268d292ce179472ac9a9cc5a5cedb9b"
+        },
+        {
+          "path": "tests/unit/test_definition_runtime.cpp",
+          "content_id": "sha256:3e90ed7fea40790033d7ba28779b457675342445fa9a9cb164f58b821a6fa578"
+        },
+        {
+          "path": "tests/unit/test_definition_runtime_allocation.cpp",
+          "content_id": "sha256:0f94cc077a6c10dfe5429b1742acdf3591d6726dee24f0c46427d80025d2f5fa"
+        }
+      ],
+      "source_identities": [
+        {
+          "path": "src/package/include/worldloom/package/native_model_definition.hpp",
+          "content_id": "sha256:33623a92a2e10ff6cd3576db547b13bee620f1bfaea1b0c4e6c51dec0119d2a1"
+        },
+        {
+          "path": "src/package/include/worldloom/package/capability_contract.hpp",
+          "content_id": "sha256:b539cce6461f11d9acf085d2ba9ba8c966be141b59402be304d829ae3c4a2beb"
+        },
+        {
+          "path": "src/package/include/worldloom/package/compatibility_resolver.hpp",
+          "content_id": "sha256:fb2e65fc9584ff8b763d5eb5b948c0ba880becc7a0e8c3cb8ca33460dce8e8f7"
+        }
+      ]
+    },
+    "M2.persistence": {
+      "state": "verified",
+      "deliverable_content_id": "sha256:bfe4353cd9c6b70174c1996a31e4cb1d7e0bd795bf1df2c5af0d6eb4f368268d",
+      "verified_scope": "WLS2 有界分块流式检查点、WLD2 分段增量日志、尾部短写与撕裂恢复、采用后保存失败重试及压缩在 Windows 宿主通过",
+      "evidence": [
+        {
+          "path": "tests/unit/test_world_persistence_streaming_and_recovery.cpp",
+          "content_id": "sha256:84c8475859ec3917418585f50fb12fe0c16b8c69a6da7278b11bed572d722197"
+        }
+      ],
+      "source_identities": [
+        {
+          "path": "src/kernel/include/worldloom/kernel/world_persistence.hpp",
+          "content_id": "sha256:f98c86cb153362ac30466c7f8e914c463227f13dbdd822cfa030b7444acaf11a"
+        }
+      ]
+    }
+  }
+}

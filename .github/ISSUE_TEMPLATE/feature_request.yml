@@ -1,0 +1,22 @@
+name: 技术提案
+description: 功能或接口变更
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 使用场景
+      description: 谁需要完成什么操作？目前在哪一步遇到限制？
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 期望的行为
+      description: 描述正常结果、失败时应保留的状态，以及涉及的接口或资源。
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 适用范围与兼容性
+      description: 说明哪些不同的作品会用到这项能力，或它是否适合由一个独立扩展提供。

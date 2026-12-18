@@ -1,0 +1,2684 @@
+{
+  "schema_version": 1,
+  "source_checkpoint": {
+    "schema_version": 3,
+    "profile": 2,
+    "address": {
+      "world_id": 1201,
+      "branch_id": 4
+    },
+    "time_domain": 9,
+    "definition_version": 2,
+    "time_domain_version": 3,
+    "revision": 2,
+    "time": -17,
+    "next_identity": 42,
+    "next_action_id": 2,
+    "next_event_id": 3,
+    "entities": [
+      {
+        "identity": 41,
+        "fields": [
+          {
+            "field_id": 0,
+            "value": {
+              "kind": 2,
+              "value": 14
+            }
+          },
+          {
+            "field_id": 1,
+            "value": {
+              "kind": 2,
+              "value": 5
+            }
+          }
+        ],
+        "born": {
+          "address": {
+            "world_id": 1201,
+            "branch_id": 4
+          },
+          "event_id": 1,
+          "revision": 1,
+          "time": -17,
+          "kind": 1,
+          "entity": 41,
+          "action_id": 0,
+          "rule_id": 0,
+          "time_domain": 9,
+          "definition_version": 2,
+          "time_domain_version": 3
+        }
+      }
+    ],
+    "actions": [
+      {
+        "action_id": 1,
+        "request": {
+          "address": {
+            "world_id": 1201,
+            "branch_id": 4
+          },
+          "actor": 41,
+          "target": 41,
+          "rule_id": 11,
+          "request_id": 101,
+          "expected_revision": 0,
+          "at_time": null,
+          "parameters_hex": "7000ff",
+          "action_id": 1,
+          "requested_state": 2
+        },
+        "state": 2,
+        "revision": 2,
+        "time": -17,
+        "effects_applied": true,
+        "reason_hex": "",
+        "reaction_rounds": 0,
+        "derived_event_count": 0,
+        "rule_source": {
+          "id_hex": "72",
+          "version": 1,
+          "content_fingerprint": 201
+        },
+        "relation_effect_count": 0,
+        "relation_changes": [],
+        "relation_contributions": [],
+        "origin": {
+          "address": {
+            "world_id": 1201,
+            "branch_id": 4
+          },
+          "event_id": 2,
+          "revision": 2,
+          "time": -17,
+          "kind": 2,
+          "entity": 0,
+          "action_id": 1,
+          "rule_id": 11,
+          "time_domain": 9,
+          "definition_version": 2,
+          "time_domain_version": 3
+        },
+        "phases": [
+          {
+            "state": 2,
+            "revision": 2,
+            "time": -17,
+            "effects_applied": true,
+            "reason_hex": "",
+            "reaction_rounds": 0,
+            "derived_event_count": 0,
+            "rule_source": {
+              "id_hex": "72",
+              "version": 1,
+              "content_fingerprint": 201
+            },
+            "relation_effect_count": 0,
+            "relation_changes": [],
+            "relation_contributions": [],
+            "origin": {
+              "address": {
+                "world_id": 1201,
+                "branch_id": 4
+              },
+              "event_id": 2,
+              "revision": 2,
+              "time": -17,
+              "kind": 2,
+              "entity": 0,
+              "action_id": 1,
+              "rule_id": 11,
+              "time_domain": 9,
+              "definition_version": 2,
+              "time_domain_version": 3
+            }
+          }
+        ]
+      }
+    ],
+    "active_actions": [
+      {
+        "action_id": 1,
+        "request": {
+          "address": {
+            "world_id": 1201,
+            "branch_id": 4
+          },
+          "actor": 41,
+          "target": 41,
+          "rule_id": 11,
+          "request_id": 101,
+          "expected_revision": 0,
+          "at_time": null,
+          "parameters_hex": "7000ff",
+          "action_id": 1,
+          "requested_state": 2
+        },
+        "state": 2,
+        "started_revision": 2,
+        "started_time": -17,
+        "reservations": [
+          {
+            "entity": 41,
+            "field_id": 0,
+            "operation": 2,
+            "value": {
+              "kind": 2,
+              "value": -3
+            }
+          }
+        ],
+        "rule_source": {
+          "id_hex": "72",
+          "version": 1,
+          "content_fingerprint": 201
+        },
+        "start_origin": {
+          "address": {
+            "world_id": 1201,
+            "branch_id": 4
+          },
+          "event_id": 2,
+          "revision": 2,
+          "time": -17,
+          "kind": 2,
+          "entity": 0,
+          "action_id": 1,
+          "rule_id": 11,
+          "time_domain": 9,
+          "definition_version": 2,
+          "time_domain_version": 3
+        }
+      }
+    ],
+    "receipts": [
+      {
+        "request_id": 101,
+        "kind": 2,
+        "request": {
+          "address": {
+            "world_id": 1201,
+            "branch_id": 4
+          },
+          "actor": 41,
+          "target": 41,
+          "rule_id": 11,
+          "request_id": 101,
+          "expected_revision": 0,
+          "at_time": null,
+          "parameters_hex": "7000ff",
+          "action_id": 0,
+          "requested_state": 2
+        },
+        "receipt": {
+          "error_code": 0,
+          "action_id": 1,
+          "state": 2,
+          "revision": 2,
+          "time": -17,
+          "effects_applied": true,
+          "reason_hex": "",
+          "reaction_rounds": 0,
+          "derived_event_count": 0,
+          "rule_source": {
+            "id_hex": "72",
+            "version": 1,
+            "content_fingerprint": 201
+          },
+          "relation_effect_count": 0,
+          "relation_changes": [],
+          "relation_contributions": [],
+          "origin": {
+            "address": {
+              "world_id": 1201,
+              "branch_id": 4
+            },
+            "event_id": 2,
+            "revision": 2,
+            "time": -17,
+            "kind": 2,
+            "entity": 0,
+            "action_id": 1,
+            "rule_id": 11,
+            "time_domain": 9,
+            "definition_version": 2,
+            "time_domain_version": 3
+          }
+        }
+      }
+    ],
+    "events": [
+      {
+        "event_id": 1,
+        "kind": 1,
+        "address": {
+          "world_id": 1201,
+          "branch_id": 4
+        },
+        "revision": 1,
+        "time": -17,
+        "action_id": 0,
+        "rule_id": 0,
+        "mutation_count": 0,
+        "reaction_rounds": 0,
+        "derived_event_count": 0,
+        "entity_identity": 41,
+        "relation_effect_count": 0,
+        "origin": {
+          "address": {
+            "world_id": 1201,
+            "branch_id": 4
+          },
+          "event_id": 1,
+          "revision": 1,
+          "time": -17,
+          "kind": 1,
+          "entity": 41,
+          "action_id": 0,
+          "rule_id": 0,
+          "time_domain": 9,
+          "definition_version": 2,
+          "time_domain_version": 3
+        }
+      },
+      {
+        "event_id": 2,
+        "kind": 2,
+        "address": {
+          "world_id": 1201,
+          "branch_id": 4
+        },
+        "revision": 2,
+        "time": -17,
+        "action_id": 1,
+        "rule_id": 11,
+        "mutation_count": 1,
+        "reaction_rounds": 0,
+        "derived_event_count": 0,
+        "entity_identity": 0,
+        "relation_effect_count": 0,
+        "origin": {
+          "address": {
+            "world_id": 1201,
+            "branch_id": 4
+          },
+          "event_id": 2,
+          "revision": 2,
+          "time": -17,
+          "kind": 2,
+          "entity": 0,
+          "action_id": 1,
+          "rule_id": 11,
+          "time_domain": 9,
+          "definition_version": 2,
+          "time_domain_version": 3
+        }
+      }
+    ],
+    "relations": {
+      "options": {
+        "limits": {
+          "schema_version": 1,
+          "source": {
+            "id_hex": "4c",
+            "version": 1,
+            "content_fingerprint": 1010
+          },
+          "max_type_declarations": 2,
+          "max_roles_per_type": 2,
+          "max_facts": 4,
+          "max_endpoints_per_fact": 2,
+          "max_attributes_per_fact": 1,
+          "max_effects_per_settlement": 4
+        },
+        "types": [
+          {
+            "key": {
+              "type_id": 100,
+              "version": 1
+            },
+            "meaning_hex": "78",
+            "source": {
+              "id_hex": "78",
+              "version": 1,
+              "content_fingerprint": 101
+            },
+            "allow_entity_across_roles": false,
+            "roles": [
+              {
+                "role_id": 2,
+                "meaning_hex": "62",
+                "min_count": 1,
+                "max_count": 1,
+                "unique": false
+              },
+              {
+                "role_id": 1,
+                "meaning_hex": "61",
+                "min_count": 0,
+                "max_count": 1,
+                "unique": false
+              }
+            ],
+            "attributes": [
+              {
+                "attribute_id": 8,
+                "kind": 2,
+                "required": true,
+                "meaning_hex": "6d",
+                "unit_hex": "00ff"
+              }
+            ]
+          }
+        ]
+      },
+      "next_relation_id": 1,
+      "facts": []
+    },
+    "branch": {
+      "proof_version": 1,
+      "root_address": {
+        "world_id": 1201,
+        "branch_id": 4
+      },
+      "forks": []
+    }
+  },
+  "scenarios": [
+    {
+      "probe_schema": 1,
+      "scenario": 1,
+      "action": {
+        "world_id": 1201,
+        "branch_id": 4,
+        "value": 1
+      },
+      "rule_id": 11,
+      "rule_source": {
+        "id_hex": "72",
+        "version": 1,
+        "content_fingerprint": 201
+      },
+      "steps": [
+        {
+          "requested_state": 3,
+          "requested_time": null,
+          "receipt": {
+            "error_code": 0,
+            "action_id": 1,
+            "state": 3,
+            "revision": 3,
+            "time": -17,
+            "effects_applied": true,
+            "reason_hex": "7200ff",
+            "reaction_rounds": 0,
+            "derived_event_count": 0,
+            "rule_source": {
+              "id_hex": "72",
+              "version": 1,
+              "content_fingerprint": 201
+            },
+            "relation_effect_count": 1,
+            "relation_changes": [
+              {
+                "kind": 1,
+                "identity": 1
+              }
+            ],
+            "relation_contributions": [
+              {
+                "role": 1,
+                "evaluator_index": 0,
+                "round": 0,
+                "effect_begin": 0,
+                "effect_count": 1
+              }
+            ],
+            "origin": {
+              "address": {
+                "world_id": 1201,
+                "branch_id": 4
+              },
+              "event_id": 3,
+              "revision": 3,
+              "time": -17,
+              "kind": 2,
+              "entity": 0,
+              "action_id": 1,
+              "rule_id": 11,
+              "time_domain": 9,
+              "definition_version": 3,
+              "time_domain_version": 3
+            }
+          },
+          "after_checkpoint_patch": [
+            {
+              "path": [
+                "revision"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "next_event_id"
+              ],
+              "value": 4
+            },
+            {
+              "path": [
+                "entities",
+                0,
+                "fields",
+                1,
+                "value",
+                "value"
+              ],
+              "value": 6
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "request",
+                "request_id"
+              ],
+              "value": 0
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "request",
+                "requested_state"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "state"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "revision"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "reason_hex"
+              ],
+              "value": "7200ff"
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "relation_effect_count"
+              ],
+              "value": 1
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "relation_changes"
+              ],
+              "value": [
+                {
+                  "kind": 1,
+                  "identity": 1
+                }
+              ]
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "relation_contributions"
+              ],
+              "value": [
+                {
+                  "role": 1,
+                  "evaluator_index": 0,
+                  "round": 0,
+                  "effect_begin": 0,
+                  "effect_count": 1
+                }
+              ]
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "origin",
+                "event_id"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "origin",
+                "revision"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "origin",
+                "definition_version"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "phases"
+              ],
+              "value": [
+                {
+                  "state": 2,
+                  "revision": 2,
+                  "time": -17,
+                  "effects_applied": true,
+                  "reason_hex": "",
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "rule_source": {
+                    "id_hex": "72",
+                    "version": 1,
+                    "content_fingerprint": 201
+                  },
+                  "relation_effect_count": 0,
+                  "relation_changes": [],
+                  "relation_contributions": [],
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 2,
+                    "revision": 2,
+                    "time": -17,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 2,
+                    "time_domain_version": 3
+                  }
+                },
+                {
+                  "state": 3,
+                  "revision": 3,
+                  "time": -17,
+                  "effects_applied": true,
+                  "reason_hex": "7200ff",
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "rule_source": {
+                    "id_hex": "72",
+                    "version": 1,
+                    "content_fingerprint": 201
+                  },
+                  "relation_effect_count": 1,
+                  "relation_changes": [
+                    {
+                      "kind": 1,
+                      "identity": 1
+                    }
+                  ],
+                  "relation_contributions": [
+                    {
+                      "role": 1,
+                      "evaluator_index": 0,
+                      "round": 0,
+                      "effect_begin": 0,
+                      "effect_count": 1
+                    }
+                  ],
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 3,
+                    "revision": 3,
+                    "time": -17,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 3,
+                    "time_domain_version": 3
+                  }
+                }
+              ]
+            },
+            {
+              "path": [
+                "active_actions",
+                0,
+                "request",
+                "request_id"
+              ],
+              "value": 0
+            },
+            {
+              "path": [
+                "active_actions",
+                0,
+                "request",
+                "requested_state"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "active_actions",
+                0,
+                "state"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "events"
+              ],
+              "value": [
+                {
+                  "event_id": 1,
+                  "kind": 1,
+                  "address": {
+                    "world_id": 1201,
+                    "branch_id": 4
+                  },
+                  "revision": 1,
+                  "time": -17,
+                  "action_id": 0,
+                  "rule_id": 0,
+                  "mutation_count": 0,
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "entity_identity": 41,
+                  "relation_effect_count": 0,
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 1,
+                    "revision": 1,
+                    "time": -17,
+                    "kind": 1,
+                    "entity": 41,
+                    "action_id": 0,
+                    "rule_id": 0,
+                    "time_domain": 9,
+                    "definition_version": 2,
+                    "time_domain_version": 3
+                  }
+                },
+                {
+                  "event_id": 2,
+                  "kind": 2,
+                  "address": {
+                    "world_id": 1201,
+                    "branch_id": 4
+                  },
+                  "revision": 2,
+                  "time": -17,
+                  "action_id": 1,
+                  "rule_id": 11,
+                  "mutation_count": 1,
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "entity_identity": 0,
+                  "relation_effect_count": 0,
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 2,
+                    "revision": 2,
+                    "time": -17,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 2,
+                    "time_domain_version": 3
+                  }
+                },
+                {
+                  "event_id": 3,
+                  "kind": 2,
+                  "address": {
+                    "world_id": 1201,
+                    "branch_id": 4
+                  },
+                  "revision": 3,
+                  "time": -17,
+                  "action_id": 1,
+                  "rule_id": 11,
+                  "mutation_count": 1,
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "entity_identity": 0,
+                  "relation_effect_count": 1,
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 3,
+                    "revision": 3,
+                    "time": -17,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 3,
+                    "time_domain_version": 3
+                  }
+                }
+              ]
+            },
+            {
+              "path": [
+                "relations",
+                "next_relation_id"
+              ],
+              "value": 2
+            },
+            {
+              "path": [
+                "relations",
+                "facts"
+              ],
+              "value": [
+                {
+                  "identity": 1,
+                  "spec": {
+                    "type": {
+                      "type_id": 100,
+                      "version": 1
+                    },
+                    "endpoints": [
+                      {
+                        "role_id": 2,
+                        "entity": 41
+                      }
+                    ],
+                    "attributes": [
+                      {
+                        "attribute_id": 8,
+                        "value": {
+                          "kind": 2,
+                          "value": 1
+                        }
+                      }
+                    ],
+                    "begin": -17,
+                    "planned_end": null
+                  },
+                  "created": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "revision": 3,
+                    "time": -17,
+                    "action_id": 1,
+                    "rule_id": 11
+                  },
+                  "closed": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "probe_schema": 1,
+      "scenario": 2,
+      "action": {
+        "world_id": 1201,
+        "branch_id": 4,
+        "value": 1
+      },
+      "rule_id": 11,
+      "rule_source": {
+        "id_hex": "72",
+        "version": 1,
+        "content_fingerprint": 201
+      },
+      "steps": [
+        {
+          "requested_state": 3,
+          "requested_time": -16,
+          "receipt": {
+            "error_code": 0,
+            "action_id": 1,
+            "state": 3,
+            "revision": 3,
+            "time": -16,
+            "effects_applied": true,
+            "reason_hex": "7200ff",
+            "reaction_rounds": 0,
+            "derived_event_count": 0,
+            "rule_source": {
+              "id_hex": "72",
+              "version": 1,
+              "content_fingerprint": 201
+            },
+            "relation_effect_count": 1,
+            "relation_changes": [
+              {
+                "kind": 1,
+                "identity": 1
+              }
+            ],
+            "relation_contributions": [
+              {
+                "role": 1,
+                "evaluator_index": 0,
+                "round": 0,
+                "effect_begin": 0,
+                "effect_count": 1
+              }
+            ],
+            "origin": {
+              "address": {
+                "world_id": 1201,
+                "branch_id": 4
+              },
+              "event_id": 3,
+              "revision": 3,
+              "time": -16,
+              "kind": 2,
+              "entity": 0,
+              "action_id": 1,
+              "rule_id": 11,
+              "time_domain": 9,
+              "definition_version": 3,
+              "time_domain_version": 3
+            }
+          },
+          "after_checkpoint_patch": [
+            {
+              "path": [
+                "revision"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "time"
+              ],
+              "value": -16
+            },
+            {
+              "path": [
+                "next_event_id"
+              ],
+              "value": 4
+            },
+            {
+              "path": [
+                "entities",
+                0,
+                "fields",
+                1,
+                "value",
+                "value"
+              ],
+              "value": 6
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "request",
+                "request_id"
+              ],
+              "value": 0
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "request",
+                "at_time"
+              ],
+              "value": -16
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "request",
+                "requested_state"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "state"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "revision"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "time"
+              ],
+              "value": -16
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "reason_hex"
+              ],
+              "value": "7200ff"
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "relation_effect_count"
+              ],
+              "value": 1
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "relation_changes"
+              ],
+              "value": [
+                {
+                  "kind": 1,
+                  "identity": 1
+                }
+              ]
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "relation_contributions"
+              ],
+              "value": [
+                {
+                  "role": 1,
+                  "evaluator_index": 0,
+                  "round": 0,
+                  "effect_begin": 0,
+                  "effect_count": 1
+                }
+              ]
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "origin",
+                "event_id"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "origin",
+                "revision"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "origin",
+                "time"
+              ],
+              "value": -16
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "origin",
+                "definition_version"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "phases"
+              ],
+              "value": [
+                {
+                  "state": 2,
+                  "revision": 2,
+                  "time": -17,
+                  "effects_applied": true,
+                  "reason_hex": "",
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "rule_source": {
+                    "id_hex": "72",
+                    "version": 1,
+                    "content_fingerprint": 201
+                  },
+                  "relation_effect_count": 0,
+                  "relation_changes": [],
+                  "relation_contributions": [],
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 2,
+                    "revision": 2,
+                    "time": -17,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 2,
+                    "time_domain_version": 3
+                  }
+                },
+                {
+                  "state": 3,
+                  "revision": 3,
+                  "time": -16,
+                  "effects_applied": true,
+                  "reason_hex": "7200ff",
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "rule_source": {
+                    "id_hex": "72",
+                    "version": 1,
+                    "content_fingerprint": 201
+                  },
+                  "relation_effect_count": 1,
+                  "relation_changes": [
+                    {
+                      "kind": 1,
+                      "identity": 1
+                    }
+                  ],
+                  "relation_contributions": [
+                    {
+                      "role": 1,
+                      "evaluator_index": 0,
+                      "round": 0,
+                      "effect_begin": 0,
+                      "effect_count": 1
+                    }
+                  ],
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 3,
+                    "revision": 3,
+                    "time": -16,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 3,
+                    "time_domain_version": 3
+                  }
+                }
+              ]
+            },
+            {
+              "path": [
+                "active_actions",
+                0,
+                "request",
+                "request_id"
+              ],
+              "value": 0
+            },
+            {
+              "path": [
+                "active_actions",
+                0,
+                "request",
+                "at_time"
+              ],
+              "value": -16
+            },
+            {
+              "path": [
+                "active_actions",
+                0,
+                "request",
+                "requested_state"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "active_actions",
+                0,
+                "state"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "events"
+              ],
+              "value": [
+                {
+                  "event_id": 1,
+                  "kind": 1,
+                  "address": {
+                    "world_id": 1201,
+                    "branch_id": 4
+                  },
+                  "revision": 1,
+                  "time": -17,
+                  "action_id": 0,
+                  "rule_id": 0,
+                  "mutation_count": 0,
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "entity_identity": 41,
+                  "relation_effect_count": 0,
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 1,
+                    "revision": 1,
+                    "time": -17,
+                    "kind": 1,
+                    "entity": 41,
+                    "action_id": 0,
+                    "rule_id": 0,
+                    "time_domain": 9,
+                    "definition_version": 2,
+                    "time_domain_version": 3
+                  }
+                },
+                {
+                  "event_id": 2,
+                  "kind": 2,
+                  "address": {
+                    "world_id": 1201,
+                    "branch_id": 4
+                  },
+                  "revision": 2,
+                  "time": -17,
+                  "action_id": 1,
+                  "rule_id": 11,
+                  "mutation_count": 1,
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "entity_identity": 0,
+                  "relation_effect_count": 0,
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 2,
+                    "revision": 2,
+                    "time": -17,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 2,
+                    "time_domain_version": 3
+                  }
+                },
+                {
+                  "event_id": 3,
+                  "kind": 2,
+                  "address": {
+                    "world_id": 1201,
+                    "branch_id": 4
+                  },
+                  "revision": 3,
+                  "time": -16,
+                  "action_id": 1,
+                  "rule_id": 11,
+                  "mutation_count": 1,
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "entity_identity": 0,
+                  "relation_effect_count": 1,
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 3,
+                    "revision": 3,
+                    "time": -16,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 3,
+                    "time_domain_version": 3
+                  }
+                }
+              ]
+            },
+            {
+              "path": [
+                "relations",
+                "next_relation_id"
+              ],
+              "value": 2
+            },
+            {
+              "path": [
+                "relations",
+                "facts"
+              ],
+              "value": [
+                {
+                  "identity": 1,
+                  "spec": {
+                    "type": {
+                      "type_id": 100,
+                      "version": 1
+                    },
+                    "endpoints": [
+                      {
+                        "role_id": 2,
+                        "entity": 41
+                      }
+                    ],
+                    "attributes": [
+                      {
+                        "attribute_id": 8,
+                        "value": {
+                          "kind": 2,
+                          "value": 1
+                        }
+                      }
+                    ],
+                    "begin": -16,
+                    "planned_end": null
+                  },
+                  "created": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "revision": 3,
+                    "time": -16,
+                    "action_id": 1,
+                    "rule_id": 11
+                  },
+                  "closed": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "requested_state": 5,
+          "requested_time": -15,
+          "receipt": {
+            "error_code": 0,
+            "action_id": 1,
+            "state": 5,
+            "revision": 4,
+            "time": -15,
+            "effects_applied": true,
+            "reason_hex": "7200ff",
+            "reaction_rounds": 0,
+            "derived_event_count": 0,
+            "rule_source": {
+              "id_hex": "72",
+              "version": 1,
+              "content_fingerprint": 201
+            },
+            "relation_effect_count": 1,
+            "relation_changes": [
+              {
+                "kind": 1,
+                "identity": 2
+              }
+            ],
+            "relation_contributions": [
+              {
+                "role": 1,
+                "evaluator_index": 0,
+                "round": 0,
+                "effect_begin": 0,
+                "effect_count": 1
+              }
+            ],
+            "origin": {
+              "address": {
+                "world_id": 1201,
+                "branch_id": 4
+              },
+              "event_id": 4,
+              "revision": 4,
+              "time": -15,
+              "kind": 2,
+              "entity": 0,
+              "action_id": 1,
+              "rule_id": 11,
+              "time_domain": 9,
+              "definition_version": 3,
+              "time_domain_version": 3
+            }
+          },
+          "after_checkpoint_patch": [
+            {
+              "path": [
+                "revision"
+              ],
+              "value": 4
+            },
+            {
+              "path": [
+                "time"
+              ],
+              "value": -15
+            },
+            {
+              "path": [
+                "next_event_id"
+              ],
+              "value": 5
+            },
+            {
+              "path": [
+                "entities",
+                0,
+                "fields",
+                1,
+                "value",
+                "value"
+              ],
+              "value": 7
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "request",
+                "request_id"
+              ],
+              "value": 0
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "request",
+                "at_time"
+              ],
+              "value": -15
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "request",
+                "requested_state"
+              ],
+              "value": 5
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "state"
+              ],
+              "value": 5
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "revision"
+              ],
+              "value": 4
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "time"
+              ],
+              "value": -15
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "reason_hex"
+              ],
+              "value": "7200ff"
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "relation_effect_count"
+              ],
+              "value": 1
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "relation_changes"
+              ],
+              "value": [
+                {
+                  "kind": 1,
+                  "identity": 2
+                }
+              ]
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "relation_contributions"
+              ],
+              "value": [
+                {
+                  "role": 1,
+                  "evaluator_index": 0,
+                  "round": 0,
+                  "effect_begin": 0,
+                  "effect_count": 1
+                }
+              ]
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "origin",
+                "event_id"
+              ],
+              "value": 4
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "origin",
+                "revision"
+              ],
+              "value": 4
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "origin",
+                "time"
+              ],
+              "value": -15
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "origin",
+                "definition_version"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "phases"
+              ],
+              "value": [
+                {
+                  "state": 2,
+                  "revision": 2,
+                  "time": -17,
+                  "effects_applied": true,
+                  "reason_hex": "",
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "rule_source": {
+                    "id_hex": "72",
+                    "version": 1,
+                    "content_fingerprint": 201
+                  },
+                  "relation_effect_count": 0,
+                  "relation_changes": [],
+                  "relation_contributions": [],
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 2,
+                    "revision": 2,
+                    "time": -17,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 2,
+                    "time_domain_version": 3
+                  }
+                },
+                {
+                  "state": 3,
+                  "revision": 3,
+                  "time": -16,
+                  "effects_applied": true,
+                  "reason_hex": "7200ff",
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "rule_source": {
+                    "id_hex": "72",
+                    "version": 1,
+                    "content_fingerprint": 201
+                  },
+                  "relation_effect_count": 1,
+                  "relation_changes": [
+                    {
+                      "kind": 1,
+                      "identity": 1
+                    }
+                  ],
+                  "relation_contributions": [
+                    {
+                      "role": 1,
+                      "evaluator_index": 0,
+                      "round": 0,
+                      "effect_begin": 0,
+                      "effect_count": 1
+                    }
+                  ],
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 3,
+                    "revision": 3,
+                    "time": -16,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 3,
+                    "time_domain_version": 3
+                  }
+                },
+                {
+                  "state": 5,
+                  "revision": 4,
+                  "time": -15,
+                  "effects_applied": true,
+                  "reason_hex": "7200ff",
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "rule_source": {
+                    "id_hex": "72",
+                    "version": 1,
+                    "content_fingerprint": 201
+                  },
+                  "relation_effect_count": 1,
+                  "relation_changes": [
+                    {
+                      "kind": 1,
+                      "identity": 2
+                    }
+                  ],
+                  "relation_contributions": [
+                    {
+                      "role": 1,
+                      "evaluator_index": 0,
+                      "round": 0,
+                      "effect_begin": 0,
+                      "effect_count": 1
+                    }
+                  ],
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 4,
+                    "revision": 4,
+                    "time": -15,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 3,
+                    "time_domain_version": 3
+                  }
+                }
+              ]
+            },
+            {
+              "path": [
+                "active_actions"
+              ],
+              "value": []
+            },
+            {
+              "path": [
+                "events"
+              ],
+              "value": [
+                {
+                  "event_id": 1,
+                  "kind": 1,
+                  "address": {
+                    "world_id": 1201,
+                    "branch_id": 4
+                  },
+                  "revision": 1,
+                  "time": -17,
+                  "action_id": 0,
+                  "rule_id": 0,
+                  "mutation_count": 0,
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "entity_identity": 41,
+                  "relation_effect_count": 0,
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 1,
+                    "revision": 1,
+                    "time": -17,
+                    "kind": 1,
+                    "entity": 41,
+                    "action_id": 0,
+                    "rule_id": 0,
+                    "time_domain": 9,
+                    "definition_version": 2,
+                    "time_domain_version": 3
+                  }
+                },
+                {
+                  "event_id": 2,
+                  "kind": 2,
+                  "address": {
+                    "world_id": 1201,
+                    "branch_id": 4
+                  },
+                  "revision": 2,
+                  "time": -17,
+                  "action_id": 1,
+                  "rule_id": 11,
+                  "mutation_count": 1,
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "entity_identity": 0,
+                  "relation_effect_count": 0,
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 2,
+                    "revision": 2,
+                    "time": -17,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 2,
+                    "time_domain_version": 3
+                  }
+                },
+                {
+                  "event_id": 3,
+                  "kind": 2,
+                  "address": {
+                    "world_id": 1201,
+                    "branch_id": 4
+                  },
+                  "revision": 3,
+                  "time": -16,
+                  "action_id": 1,
+                  "rule_id": 11,
+                  "mutation_count": 1,
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "entity_identity": 0,
+                  "relation_effect_count": 1,
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 3,
+                    "revision": 3,
+                    "time": -16,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 3,
+                    "time_domain_version": 3
+                  }
+                },
+                {
+                  "event_id": 4,
+                  "kind": 2,
+                  "address": {
+                    "world_id": 1201,
+                    "branch_id": 4
+                  },
+                  "revision": 4,
+                  "time": -15,
+                  "action_id": 1,
+                  "rule_id": 11,
+                  "mutation_count": 1,
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "entity_identity": 0,
+                  "relation_effect_count": 1,
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 4,
+                    "revision": 4,
+                    "time": -15,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 3,
+                    "time_domain_version": 3
+                  }
+                }
+              ]
+            },
+            {
+              "path": [
+                "relations",
+                "next_relation_id"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "relations",
+                "facts"
+              ],
+              "value": [
+                {
+                  "identity": 1,
+                  "spec": {
+                    "type": {
+                      "type_id": 100,
+                      "version": 1
+                    },
+                    "endpoints": [
+                      {
+                        "role_id": 2,
+                        "entity": 41
+                      }
+                    ],
+                    "attributes": [
+                      {
+                        "attribute_id": 8,
+                        "value": {
+                          "kind": 2,
+                          "value": 1
+                        }
+                      }
+                    ],
+                    "begin": -16,
+                    "planned_end": null
+                  },
+                  "created": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "revision": 3,
+                    "time": -16,
+                    "action_id": 1,
+                    "rule_id": 11
+                  },
+                  "closed": null
+                },
+                {
+                  "identity": 2,
+                  "spec": {
+                    "type": {
+                      "type_id": 100,
+                      "version": 1
+                    },
+                    "endpoints": [
+                      {
+                        "role_id": 2,
+                        "entity": 41
+                      }
+                    ],
+                    "attributes": [
+                      {
+                        "attribute_id": 8,
+                        "value": {
+                          "kind": 2,
+                          "value": 1
+                        }
+                      }
+                    ],
+                    "begin": -15,
+                    "planned_end": null
+                  },
+                  "created": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "revision": 4,
+                    "time": -15,
+                    "action_id": 1,
+                    "rule_id": 11
+                  },
+                  "closed": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "probe_schema": 1,
+      "scenario": 3,
+      "action": {
+        "world_id": 1201,
+        "branch_id": 4,
+        "value": 1
+      },
+      "rule_id": 11,
+      "rule_source": {
+        "id_hex": "72",
+        "version": 1,
+        "content_fingerprint": 201
+      },
+      "steps": [
+        {
+          "requested_state": 7,
+          "requested_time": -16,
+          "receipt": {
+            "error_code": 0,
+            "action_id": 1,
+            "state": 7,
+            "revision": 3,
+            "time": -16,
+            "effects_applied": true,
+            "reason_hex": "7200ff",
+            "reaction_rounds": 0,
+            "derived_event_count": 0,
+            "rule_source": {
+              "id_hex": "72",
+              "version": 1,
+              "content_fingerprint": 201
+            },
+            "relation_effect_count": 1,
+            "relation_changes": [
+              {
+                "kind": 1,
+                "identity": 1
+              }
+            ],
+            "relation_contributions": [
+              {
+                "role": 1,
+                "evaluator_index": 0,
+                "round": 0,
+                "effect_begin": 0,
+                "effect_count": 1
+              }
+            ],
+            "origin": {
+              "address": {
+                "world_id": 1201,
+                "branch_id": 4
+              },
+              "event_id": 3,
+              "revision": 3,
+              "time": -16,
+              "kind": 2,
+              "entity": 0,
+              "action_id": 1,
+              "rule_id": 11,
+              "time_domain": 9,
+              "definition_version": 3,
+              "time_domain_version": 3
+            }
+          },
+          "after_checkpoint_patch": [
+            {
+              "path": [
+                "revision"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "time"
+              ],
+              "value": -16
+            },
+            {
+              "path": [
+                "next_event_id"
+              ],
+              "value": 4
+            },
+            {
+              "path": [
+                "entities",
+                0,
+                "fields",
+                0,
+                "value",
+                "value"
+              ],
+              "value": 17
+            },
+            {
+              "path": [
+                "entities",
+                0,
+                "fields",
+                1,
+                "value",
+                "value"
+              ],
+              "value": 6
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "request",
+                "request_id"
+              ],
+              "value": 0
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "request",
+                "at_time"
+              ],
+              "value": -16
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "request",
+                "requested_state"
+              ],
+              "value": 7
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "state"
+              ],
+              "value": 7
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "revision"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "time"
+              ],
+              "value": -16
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "reason_hex"
+              ],
+              "value": "7200ff"
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "relation_effect_count"
+              ],
+              "value": 1
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "relation_changes"
+              ],
+              "value": [
+                {
+                  "kind": 1,
+                  "identity": 1
+                }
+              ]
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "relation_contributions"
+              ],
+              "value": [
+                {
+                  "role": 1,
+                  "evaluator_index": 0,
+                  "round": 0,
+                  "effect_begin": 0,
+                  "effect_count": 1
+                }
+              ]
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "origin",
+                "event_id"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "origin",
+                "revision"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "origin",
+                "time"
+              ],
+              "value": -16
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "origin",
+                "definition_version"
+              ],
+              "value": 3
+            },
+            {
+              "path": [
+                "actions",
+                0,
+                "phases"
+              ],
+              "value": [
+                {
+                  "state": 2,
+                  "revision": 2,
+                  "time": -17,
+                  "effects_applied": true,
+                  "reason_hex": "",
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "rule_source": {
+                    "id_hex": "72",
+                    "version": 1,
+                    "content_fingerprint": 201
+                  },
+                  "relation_effect_count": 0,
+                  "relation_changes": [],
+                  "relation_contributions": [],
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 2,
+                    "revision": 2,
+                    "time": -17,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 2,
+                    "time_domain_version": 3
+                  }
+                },
+                {
+                  "state": 7,
+                  "revision": 3,
+                  "time": -16,
+                  "effects_applied": true,
+                  "reason_hex": "7200ff",
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "rule_source": {
+                    "id_hex": "72",
+                    "version": 1,
+                    "content_fingerprint": 201
+                  },
+                  "relation_effect_count": 1,
+                  "relation_changes": [
+                    {
+                      "kind": 1,
+                      "identity": 1
+                    }
+                  ],
+                  "relation_contributions": [
+                    {
+                      "role": 1,
+                      "evaluator_index": 0,
+                      "round": 0,
+                      "effect_begin": 0,
+                      "effect_count": 1
+                    }
+                  ],
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 3,
+                    "revision": 3,
+                    "time": -16,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 3,
+                    "time_domain_version": 3
+                  }
+                }
+              ]
+            },
+            {
+              "path": [
+                "active_actions"
+              ],
+              "value": []
+            },
+            {
+              "path": [
+                "events"
+              ],
+              "value": [
+                {
+                  "event_id": 1,
+                  "kind": 1,
+                  "address": {
+                    "world_id": 1201,
+                    "branch_id": 4
+                  },
+                  "revision": 1,
+                  "time": -17,
+                  "action_id": 0,
+                  "rule_id": 0,
+                  "mutation_count": 0,
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "entity_identity": 41,
+                  "relation_effect_count": 0,
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 1,
+                    "revision": 1,
+                    "time": -17,
+                    "kind": 1,
+                    "entity": 41,
+                    "action_id": 0,
+                    "rule_id": 0,
+                    "time_domain": 9,
+                    "definition_version": 2,
+                    "time_domain_version": 3
+                  }
+                },
+                {
+                  "event_id": 2,
+                  "kind": 2,
+                  "address": {
+                    "world_id": 1201,
+                    "branch_id": 4
+                  },
+                  "revision": 2,
+                  "time": -17,
+                  "action_id": 1,
+                  "rule_id": 11,
+                  "mutation_count": 1,
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "entity_identity": 0,
+                  "relation_effect_count": 0,
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 2,
+                    "revision": 2,
+                    "time": -17,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 2,
+                    "time_domain_version": 3
+                  }
+                },
+                {
+                  "event_id": 3,
+                  "kind": 2,
+                  "address": {
+                    "world_id": 1201,
+                    "branch_id": 4
+                  },
+                  "revision": 3,
+                  "time": -16,
+                  "action_id": 1,
+                  "rule_id": 11,
+                  "mutation_count": 2,
+                  "reaction_rounds": 0,
+                  "derived_event_count": 0,
+                  "entity_identity": 0,
+                  "relation_effect_count": 1,
+                  "origin": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "event_id": 3,
+                    "revision": 3,
+                    "time": -16,
+                    "kind": 2,
+                    "entity": 0,
+                    "action_id": 1,
+                    "rule_id": 11,
+                    "time_domain": 9,
+                    "definition_version": 3,
+                    "time_domain_version": 3
+                  }
+                }
+              ]
+            },
+            {
+              "path": [
+                "relations",
+                "next_relation_id"
+              ],
+              "value": 2
+            },
+            {
+              "path": [
+                "relations",
+                "facts"
+              ],
+              "value": [
+                {
+                  "identity": 1,
+                  "spec": {
+                    "type": {
+                      "type_id": 100,
+                      "version": 1
+                    },
+                    "endpoints": [
+                      {
+                        "role_id": 2,
+                        "entity": 41
+                      }
+                    ],
+                    "attributes": [
+                      {
+                        "attribute_id": 8,
+                        "value": {
+                          "kind": 2,
+                          "value": 1
+                        }
+                      }
+                    ],
+                    "begin": -16,
+                    "planned_end": null
+                  },
+                  "created": {
+                    "address": {
+                      "world_id": 1201,
+                      "branch_id": 4
+                    },
+                    "revision": 3,
+                    "time": -16,
+                    "action_id": 1,
+                    "rule_id": 11
+                  },
+                  "closed": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "name": "options-evolution",
+      "source_dispatch": {
+        "schema_version": 1,
+        "action": 1
+      },
+      "target_dispatch": {
+        "schema_version": 1,
+        "action": 2
+      },
+      "target_defaults": [
+        {
+          "rule_id": 11,
+          "source": {
+            "id_hex": "72",
+            "version": 2,
+            "content_fingerprint": 202
+          }
+        }
+      ],
+      "exact_active_policies": [
+        {
+          "action": {
+            "world_id": 1201,
+            "branch_id": 4,
+            "value": 1
+          },
+          "rule_id": 11,
+          "source": {
+            "id_hex": "72",
+            "version": 1,
+            "content_fingerprint": 201
+          },
+          "policy": 1
+        }
+      ],
+      "include_query2": false,
+      "expected_plan_bytes": 3975,
+      "expected_wlm_bytes": 4428,
+      "expected_aggregate_entries": 49,
+      "target_checkpoint_patch": [
+        {
+          "path": [
+            "definition_version"
+          ],
+          "value": 3
+        },
+        {
+          "path": [
+            "relations",
+            "options",
+            "limits",
+            "source",
+            "version"
+          ],
+          "value": 2
+        },
+        {
+          "path": [
+            "relations",
+            "options",
+            "limits",
+            "source",
+            "content_fingerprint"
+          ],
+          "value": 1011
+        },
+        {
+          "path": [
+            "relations",
+            "options",
+            "limits",
+            "max_facts"
+          ],
+          "value": 8
+        },
+        {
+          "path": [
+            "relations",
+            "options",
+            "limits",
+            "max_attributes_per_fact"
+          ],
+          "value": 2
+        },
+        {
+          "path": [
+            "relations",
+            "options",
+            "types"
+          ],
+          "value": [
+            {
+              "key": {
+                "type_id": 100,
+                "version": 1
+              },
+              "meaning_hex": "78",
+              "source": {
+                "id_hex": "78",
+                "version": 1,
+                "content_fingerprint": 101
+              },
+              "allow_entity_across_roles": false,
+              "roles": [
+                {
+                  "role_id": 2,
+                  "meaning_hex": "62",
+                  "min_count": 1,
+                  "max_count": 1,
+                  "unique": false
+                },
+                {
+                  "role_id": 1,
+                  "meaning_hex": "61",
+                  "min_count": 0,
+                  "max_count": 1,
+                  "unique": false
+                }
+              ],
+              "attributes": [
+                {
+                  "attribute_id": 8,
+                  "kind": 2,
+                  "required": true,
+                  "meaning_hex": "6d",
+                  "unit_hex": "00ff"
+                }
+              ]
+            },
+            {
+              "key": {
+                "type_id": 100,
+                "version": 2
+              },
+              "meaning_hex": "78",
+              "source": {
+                "id_hex": "78",
+                "version": 2,
+                "content_fingerprint": 102
+              },
+              "allow_entity_across_roles": false,
+              "roles": [
+                {
+                  "role_id": 2,
+                  "meaning_hex": "62",
+                  "min_count": 1,
+                  "max_count": 1,
+                  "unique": false
+                },
+                {
+                  "role_id": 1,
+                  "meaning_hex": "61",
+                  "min_count": 0,
+                  "max_count": 1,
+                  "unique": false
+                }
+              ],
+              "attributes": [
+                {
+                  "attribute_id": 8,
+                  "kind": 2,
+                  "required": true,
+                  "meaning_hex": "6d",
+                  "unit_hex": "00ff"
+                },
+                {
+                  "attribute_id": 9,
+                  "kind": 1,
+                  "required": false,
+                  "meaning_hex": "6e",
+                  "unit_hex": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "options-equal",
+      "source_dispatch": {
+        "schema_version": 1,
+        "action": 2
+      },
+      "target_dispatch": {
+        "schema_version": 1,
+        "action": 2
+      },
+      "target_defaults": [
+        {
+          "rule_id": 11,
+          "source": {
+            "id_hex": "72",
+            "version": 2,
+            "content_fingerprint": 202
+          }
+        }
+      ],
+      "exact_active_policies": [
+        {
+          "action": {
+            "world_id": 1201,
+            "branch_id": 4,
+            "value": 1
+          },
+          "rule_id": 11,
+          "source": {
+            "id_hex": "72",
+            "version": 1,
+            "content_fingerprint": 201
+          },
+          "policy": 1
+        }
+      ],
+      "include_query2": true,
+      "expected_plan_bytes": 3710,
+      "expected_wlm_bytes": 4163,
+      "expected_aggregate_entries": 40,
+      "target_checkpoint_patch": [
+        {
+          "path": [
+            "definition_version"
+          ],
+          "value": 3
+        }
+      ]
+    }
+  ]
+}

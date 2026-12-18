@@ -1,0 +1,43 @@
+name: WorldLoom functional validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: worldloom-functional
+  cancel-in-progress: false
+jobs:
+  functional:
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - name: Configure bounded functional targets
+        run: cmake -S . -B "${{ runner.temp }}/worldloom-build" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DWORLDLOOM_ENABLE_ALLOCATION_SCANS=OFF -DWORLDLOOM_ENABLE_EXTENDED_TESTS=OFF -DWORLDLOOM_ENFORCE_PERFORMANCE=OFF
+      - name: Build serially
+        run: cmake --build "${{ runner.temp }}/worldloom-build" --config Release --parallel 1
+      - name: Functional checks
+        run: ctest --test-dir "${{ runner.temp }}/worldloom-build" -C Release --output-on-failure --parallel 1
+      - name: Remove temporary build
+        if: always()
+        shell: python
+        run: |
+          import os, pathlib, shutil
+          temporary = pathlib.Path(os.environ["RUNNER_TEMP"]).resolve()
+          build = (temporary / "worldloom-build").resolve()
+          if build.parent != temporary:
+              raise RuntimeError("temporary build path escaped runner directory")
+          if build.exists():
+              shutil.rmtree(build)

@@ -1,0 +1,3295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:worldloom:common:1",
+  "title": "WorldLoom common service contracts v1",
+  "description": "Versioned design schemas. Domain values are validated against their exact declared schema by the service.",
+  "$ref": "#/$defs/ToolResult",
+  "$defs": {
+    "Identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "Revision": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$"
+    },
+    "ContentId": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "ResourceRef": {
+      "type": "object",
+      "properties": {
+        "authority": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "kind": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "authority",
+        "kind",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "VersionRef": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "version": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "content_id": {
+          "$ref": "#/$defs/ContentId"
+        }
+      },
+      "required": [
+        "resource",
+        "version",
+        "content_id"
+      ],
+      "additionalProperties": false
+    },
+    "SnapshotRef": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "revision": {
+          "$ref": "#/$defs/Revision"
+        }
+      },
+      "required": [
+        "resource",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "TypedValue": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "value": {}
+      },
+      "required": [
+        "schema",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "Dependency": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "reference": {
+          "$ref": "#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "role",
+        "reference"
+      ],
+      "additionalProperties": false
+    },
+    "Scope": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "world": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "instance": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "branch": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "application_binding": {
+          "$ref": "#/$defs/ResourceRef"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "branch": [
+          "world",
+          "instance"
+        ],
+        "instance": [
+          "world"
+        ],
+        "application_binding": [
+          "world",
+          "instance",
+          "branch"
+        ]
+      }
+    },
+    "RequestContext": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "service_profile": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "expected": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SnapshotRef"
+          },
+          "minItems": 0
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "budget_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ResourceRef"
+          },
+          "minItems": 0
+        },
+        "business_key": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "parent_operation": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "extensions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TypedValue"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "scope",
+        "service_profile",
+        "expected",
+        "purpose",
+        "budget_refs"
+      ],
+      "additionalProperties": false
+    },
+    "MutationContext": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/RequestContext"
+        },
+        {
+          "required": [
+            "business_key"
+          ]
+        }
+      ]
+    },
+    "PrincipalRef": {
+      "type": "object",
+      "properties": {
+        "authority": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "subject": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "authority",
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "RecoveryAction": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "target": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "required_permission": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "ServiceError": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "protocol",
+            "schema",
+            "authorization",
+            "conflict",
+            "missing_capability",
+            "business_rejection",
+            "budget",
+            "execution",
+            "persistence",
+            "result_unknown"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "enum": [
+            "WL_PROTOCOL_UNSUPPORTED",
+            "WL_SCHEMA_INVALID",
+            "WL_AUTH_DENIED",
+            "WL_AUTH_UNAVAILABLE",
+            "WL_REVISION_CONFLICT",
+            "WL_IDEMPOTENCY_CONFLICT",
+            "WL_CONTENT_CONFLICT",
+            "WL_CAPABILITY_MISSING",
+            "WL_RULE_REJECTED",
+            "WL_BUDGET_EXHAUSTED",
+            "WL_EXECUTION_FAILED",
+            "WL_PERSISTENCE_FAILED",
+            "WL_RESULT_UNKNOWN"
+          ]
+        },
+        "phase": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ResourceRef"
+          },
+          "minItems": 0
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "details": {
+          "$ref": "#/$defs/TypedValue"
+        },
+        "recovery": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecoveryAction"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "category",
+        "code",
+        "phase",
+        "targets",
+        "reason",
+        "recovery"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "const": "WL_PROTOCOL_UNSUPPORTED"
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "category": {
+                "const": "protocol"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "WL_SCHEMA_INVALID"
+                ]
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "category": {
+                "const": "schema"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "WL_AUTH_DENIED",
+                  "WL_AUTH_UNAVAILABLE"
+                ]
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "category": {
+                "const": "authorization"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "WL_REVISION_CONFLICT",
+                  "WL_IDEMPOTENCY_CONFLICT",
+                  "WL_CONTENT_CONFLICT"
+                ]
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "category": {
+                "const": "conflict"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "WL_CAPABILITY_MISSING"
+                ]
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "category": {
+                "const": "missing_capability"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "WL_RULE_REJECTED"
+                ]
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "category": {
+                "const": "business_rejection"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "WL_BUDGET_EXHAUSTED"
+                ]
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "category": {
+                "const": "budget"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "WL_EXECUTION_FAILED"
+                ]
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "category": {
+                "const": "execution"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "WL_PERSISTENCE_FAILED"
+                ]
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "category": {
+                "const": "persistence"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "WL_RESULT_UNKNOWN"
+                ]
+              }
+            },
+            "required": [
+              "code"
+            ]
+          },
+          "then": {
+            "properties": {
+              "category": {
+                "const": "result_unknown"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AuthorizationRequest": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "principal": {
+          "$ref": "#/$defs/PrincipalRef"
+        },
+        "action": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ResourceRef"
+          },
+          "minItems": 1
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "input_identity": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "accept",
+            "execute",
+            "decide",
+            "deliver",
+            "recover"
+          ]
+        }
+      },
+      "required": [
+        "operation",
+        "principal",
+        "action",
+        "targets",
+        "scope",
+        "purpose",
+        "input_identity",
+        "phase"
+      ],
+      "additionalProperties": false
+    },
+    "AuthorizationDecision": {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "principal": {
+          "$ref": "#/$defs/PrincipalRef"
+        },
+        "request_identity": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "allowed",
+            "denied",
+            "unavailable"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "authority_revision": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "clock": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "checked_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "expires_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "evidence": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "delegation": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "boundary_guard": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "error": {
+          "$ref": "#/$defs/ServiceError"
+        },
+        "last_known_authority_revision": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "decision",
+        "principal",
+        "request_identity",
+        "outcome",
+        "scope",
+        "clock",
+        "checked_at",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "denied",
+                  "unavailable"
+                ]
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "unavailable"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "authority_revision"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "authority_revision"
+            ]
+          }
+        }
+      ]
+    },
+    "AdoptionProgress": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "type": "string",
+          "enum": [
+            "not_applicable",
+            "not_decided",
+            "decided",
+            "applied",
+            "result_unknown"
+          ]
+        },
+        "decision": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "boundaries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SnapshotRef"
+          },
+          "minItems": 0
+        },
+        "receipts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ResourceRef"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "stage",
+        "boundaries",
+        "receipts"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "enum": [
+                  "decided",
+                  "applied"
+                ]
+              }
+            },
+            "required": [
+              "stage"
+            ]
+          },
+          "then": {
+            "required": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "const": "applied"
+              }
+            },
+            "required": [
+              "stage"
+            ]
+          },
+          "then": {
+            "properties": {
+              "boundaries": {
+                "minItems": 1
+              },
+              "receipts": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "enum": [
+                  "not_applicable",
+                  "not_decided"
+                ]
+              }
+            },
+            "required": [
+              "stage"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "decision"
+              ]
+            },
+            "properties": {
+              "boundaries": {
+                "maxItems": 0
+              },
+              "receipts": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PersistenceReceipt": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "profile": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "memory",
+            "recoverable",
+            "durable"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "unconfirmed",
+            "failed"
+          ]
+        },
+        "receipt": {
+          "$ref": "#/$defs/ResourceRef"
+        }
+      },
+      "required": [
+        "subject",
+        "profile",
+        "level",
+        "status",
+        "receipt"
+      ],
+      "additionalProperties": false
+    },
+    "WaitCondition": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "$ref": "#/$defs/ServiceError"
+        },
+        "resume_ref": {
+          "$ref": "#/$defs/ResourceRef"
+        }
+      },
+      "required": [
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "OperationSnapshot": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "revision": {
+          "$ref": "#/$defs/Revision"
+        },
+        "principal": {
+          "$ref": "#/$defs/PrincipalRef"
+        },
+        "tool": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "input_identity": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "queued",
+            "running",
+            "waiting",
+            "candidate_ready",
+            "completed",
+            "rejected",
+            "failed",
+            "cancelled",
+            "result_unknown"
+          ]
+        },
+        "cancel_requested": {
+          "type": "boolean"
+        },
+        "cancel_operation": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "wait": {
+          "$ref": "#/$defs/WaitCondition"
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "minItems": 0
+        },
+        "adoption": {
+          "$ref": "#/$defs/AdoptionProgress"
+        },
+        "persistence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PersistenceReceipt"
+          },
+          "minItems": 0
+        },
+        "error": {
+          "$ref": "#/$defs/ServiceError"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ResourceRef"
+          },
+          "minItems": 0
+        },
+        "recovery_operation": {
+          "$ref": "#/$defs/ResourceRef"
+        }
+      },
+      "required": [
+        "operation",
+        "revision",
+        "principal",
+        "tool",
+        "input_identity",
+        "status",
+        "cancel_requested",
+        "artifacts",
+        "adoption",
+        "persistence",
+        "children"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "waiting"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "wait"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "cancel_requested": {
+                "const": true
+              }
+            },
+            "required": [
+              "cancel_requested"
+            ]
+          },
+          "then": {
+            "required": [
+              "cancel_operation"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "failed",
+                  "result_unknown"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "error"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "rejected",
+                  "cancelled"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "adoption": {
+                "properties": {
+                  "stage": {
+                    "enum": [
+                      "not_applicable",
+                      "not_decided"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "cancelled"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "cancel_requested": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ToolResult": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "operation": {
+          "$ref": "#/$defs/OperationSnapshot"
+        },
+        "data": {
+          "$ref": "#/$defs/TypedValue"
+        },
+        "error": {
+          "$ref": "#/$defs/ServiceError"
+        }
+      },
+      "required": [
+        "contract_version"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "operation"
+          ]
+        },
+        {
+          "required": [
+            "data"
+          ]
+        },
+        {
+          "required": [
+            "error"
+          ]
+        }
+      ]
+    },
+    "MutationResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ToolResult"
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "operation"
+              ]
+            },
+            {
+              "required": [
+                "error"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "operation"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "data"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "DefinitionBody": {
+      "type": "object",
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/TypedValue"
+        },
+        "semantics": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Dependency"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "content",
+        "semantics",
+        "dependencies"
+      ],
+      "additionalProperties": false
+    },
+    "CompiledDefinition": {
+      "type": "object",
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "body": {
+          "$ref": "#/$defs/DefinitionBody"
+        },
+        "canonicalization": {
+          "const": "worldloom.value/1"
+        },
+        "content_id": {
+          "$ref": "#/$defs/ContentId"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "candidate",
+        "body",
+        "canonicalization",
+        "content_id",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "DefinitionRecord": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "body": {
+          "$ref": "#/$defs/DefinitionBody"
+        },
+        "canonicalization": {
+          "const": "worldloom.value/1"
+        },
+        "source_operation": {
+          "$ref": "#/$defs/ResourceRef"
+        }
+      },
+      "required": [
+        "reference",
+        "body",
+        "canonicalization",
+        "source_operation"
+      ],
+      "additionalProperties": false
+    },
+    "CapabilityDescriptor": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "input_schema": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "output_schema": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "error_schema": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "state_schema": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Dependency"
+          },
+          "minItems": 0
+        },
+        "execution": {
+          "$ref": "#/$defs/TypedValue"
+        },
+        "combination": {
+          "$ref": "#/$defs/TypedValue"
+        },
+        "retention": {
+          "$ref": "#/$defs/TypedValue"
+        },
+        "validation": {
+          "$ref": "#/$defs/TypedValue"
+        },
+        "availability": {
+          "type": "string",
+          "enum": [
+            "declared",
+            "built",
+            "tested",
+            "registered"
+          ]
+        },
+        "compatible_profiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "reference",
+        "input_schema",
+        "output_schema",
+        "error_schema",
+        "dependencies",
+        "execution",
+        "combination",
+        "retention",
+        "validation",
+        "availability",
+        "compatible_profiles"
+      ],
+      "additionalProperties": false
+    },
+    "CapabilityPage": {
+      "type": "object",
+      "properties": {
+        "catalog": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CapabilityDescriptor"
+          },
+          "minItems": 0
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "next_cursor": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "catalog",
+        "entries",
+        "complete"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "complete": {
+                "const": false
+              }
+            },
+            "required": [
+              "complete"
+            ]
+          },
+          "then": {
+            "required": [
+              "next_cursor"
+            ]
+          }
+        }
+      ]
+    },
+    "ServiceProfile": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "contract_version": {
+          "const": "1"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "minItems": 0
+        },
+        "semantics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "minItems": 0
+        },
+        "execution_profiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "minItems": 0
+        },
+        "storage_profiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "minItems": 0
+        },
+        "authorization_binding": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "limits": {
+          "$ref": "#/$defs/Limits"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "minItems": 0
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ToolBinding"
+          }
+        }
+      },
+      "required": [
+        "reference",
+        "contract_version",
+        "capabilities",
+        "semantics",
+        "execution_profiles",
+        "storage_profiles",
+        "authorization_binding",
+        "limits",
+        "evidence",
+        "tools"
+      ],
+      "additionalProperties": false
+    },
+    "ListCapabilitiesRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "context": {
+          "$ref": "#/$defs/RequestContext"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "categories": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Identifier"
+              },
+              "minItems": 0
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "cursor": {
+              "$ref": "#/$defs/Identifier"
+            }
+          },
+          "required": [
+            "categories",
+            "limit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "context",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "CompileDefinitionRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "context": {
+          "$ref": "#/$defs/MutationContext"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "draft": {
+              "$ref": "#/$defs/SnapshotRef"
+            },
+            "catalog": {
+              "$ref": "#/$defs/SnapshotRef"
+            },
+            "body": {
+              "$ref": "#/$defs/DefinitionBody"
+            }
+          },
+          "required": [
+            "draft",
+            "catalog",
+            "body"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "context",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "RegisterDefinitionRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "context": {
+          "$ref": "#/$defs/MutationContext"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "candidate": {
+              "$ref": "#/$defs/SnapshotRef"
+            },
+            "catalog": {
+              "$ref": "#/$defs/SnapshotRef"
+            }
+          },
+          "required": [
+            "candidate",
+            "catalog"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "context",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "GetDefinitionRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "context": {
+          "$ref": "#/$defs/RequestContext"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "definition": {
+              "$ref": "#/$defs/VersionRef"
+            }
+          },
+          "required": [
+            "definition"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "context",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "CreateWorldDraftRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "context": {
+          "$ref": "#/$defs/MutationContext"
+        },
+        "input": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "$ref": "#/$defs/VersionRef"
+                }
+              },
+              "required": [
+                "template"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "schema": {
+                  "$ref": "#/$defs/VersionRef"
+                },
+                "semantics": {
+                  "$ref": "#/$defs/VersionRef"
+                }
+              },
+              "required": [
+                "schema",
+                "semantics"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "contract_version",
+        "context",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "GetWorldDraftRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "context": {
+          "$ref": "#/$defs/RequestContext"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "draft": {
+              "$ref": "#/$defs/ResourceRef"
+            },
+            "revision": {
+              "$ref": "#/$defs/Revision"
+            }
+          },
+          "required": [
+            "draft"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "context",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "EditWorldDraftRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "context": {
+          "$ref": "#/$defs/MutationContext"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "draft": {
+              "$ref": "#/$defs/SnapshotRef"
+            },
+            "edits": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TypedValue"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "draft",
+            "edits"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "context",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "ValidateWorldDraftRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "context": {
+          "$ref": "#/$defs/MutationContext"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "draft": {
+              "$ref": "#/$defs/SnapshotRef"
+            },
+            "catalog": {
+              "$ref": "#/$defs/SnapshotRef"
+            },
+            "semantics": {
+              "$ref": "#/$defs/VersionRef"
+            },
+            "execution_profile": {
+              "$ref": "#/$defs/VersionRef"
+            }
+          },
+          "required": [
+            "draft",
+            "catalog",
+            "semantics",
+            "execution_profile"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "context",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "PreviewWorldRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "context": {
+          "$ref": "#/$defs/MutationContext"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "draft": {
+              "$ref": "#/$defs/SnapshotRef"
+            },
+            "validation": {
+              "$ref": "#/$defs/VersionRef"
+            },
+            "recipe": {
+              "$ref": "#/$defs/TypedValue"
+            },
+            "inputs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TypedValue"
+              },
+              "minItems": 0
+            },
+            "queries": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TypedValue"
+              },
+              "minItems": 0
+            },
+            "execution_profile": {
+              "$ref": "#/$defs/VersionRef"
+            }
+          },
+          "required": [
+            "draft",
+            "validation",
+            "recipe",
+            "inputs",
+            "queries",
+            "execution_profile"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "context",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "PublishWorldRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "context": {
+          "$ref": "#/$defs/MutationContext"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "draft": {
+              "$ref": "#/$defs/SnapshotRef"
+            },
+            "validation": {
+              "$ref": "#/$defs/VersionRef"
+            },
+            "preview": {
+              "$ref": "#/$defs/VersionRef"
+            },
+            "dependencies": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Dependency"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "draft",
+            "validation",
+            "preview",
+            "dependencies"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "context",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "CreateWorldRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "context": {
+          "$ref": "#/$defs/MutationContext"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "release": {
+              "$ref": "#/$defs/VersionRef"
+            },
+            "initial": {
+              "$ref": "#/$defs/TypedValue"
+            },
+            "execution_profile": {
+              "$ref": "#/$defs/VersionRef"
+            }
+          },
+          "required": [
+            "release",
+            "initial",
+            "execution_profile"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "context",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "QueryWorldRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "context": {
+          "$ref": "#/$defs/RequestContext"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "world": {
+              "$ref": "#/$defs/SnapshotRef"
+            },
+            "query": {
+              "$ref": "#/$defs/TypedValue"
+            },
+            "mode": {
+              "const": "read_only"
+            },
+            "view": {
+              "$ref": "#/$defs/TypedValue"
+            },
+            "cursor": {
+              "$ref": "#/$defs/Identifier"
+            }
+          },
+          "required": [
+            "world",
+            "query",
+            "mode",
+            "view"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "context",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "CreateCheckpointRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "context": {
+          "$ref": "#/$defs/MutationContext"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "world": {
+              "$ref": "#/$defs/SnapshotRef"
+            },
+            "destination": {
+              "$ref": "#/$defs/TypedValue"
+            },
+            "storage_profile": {
+              "$ref": "#/$defs/VersionRef"
+            }
+          },
+          "required": [
+            "world",
+            "destination",
+            "storage_profile"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "context",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "RestoreCheckpointRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "context": {
+          "$ref": "#/$defs/MutationContext"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "checkpoint": {
+              "$ref": "#/$defs/VersionRef"
+            },
+            "target": {
+              "$ref": "#/$defs/SnapshotRef"
+            },
+            "execution_profile": {
+              "$ref": "#/$defs/VersionRef"
+            },
+            "storage_profile": {
+              "$ref": "#/$defs/VersionRef"
+            }
+          },
+          "required": [
+            "checkpoint",
+            "target",
+            "execution_profile",
+            "storage_profile"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "context",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "OperationLookup": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "$ref": "#/$defs/ResourceRef"
+            }
+          },
+          "required": [
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "business_key": {
+              "$ref": "#/$defs/Identifier"
+            },
+            "tool": {
+              "$ref": "#/$defs/Identifier"
+            }
+          },
+          "required": [
+            "business_key",
+            "tool"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "GetOperationRequest": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "1"
+        },
+        "context": {
+          "$ref": "#/$defs/RequestContext"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "lookup": {
+              "$ref": "#/$defs/OperationLookup"
+            }
+          },
+          "required": [
+            "lookup"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "contract_version",
+        "context",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "Limits": {
+      "type": "object",
+      "properties": {
+        "max_request_bytes": {
+          "$ref": "#/$defs/PositiveRevision"
+        },
+        "max_result_bytes": {
+          "$ref": "#/$defs/PositiveRevision"
+        },
+        "max_depth": {
+          "$ref": "#/$defs/PositiveRevision"
+        },
+        "max_collection_items": {
+          "$ref": "#/$defs/PositiveRevision"
+        },
+        "max_string_bytes": {
+          "$ref": "#/$defs/PositiveRevision"
+        },
+        "max_definition_bytes": {
+          "$ref": "#/$defs/PositiveRevision"
+        },
+        "max_pending_operations": {
+          "$ref": "#/$defs/PositiveRevision"
+        }
+      },
+      "required": [
+        "max_request_bytes",
+        "max_result_bytes",
+        "max_depth",
+        "max_collection_items",
+        "max_string_bytes",
+        "max_definition_bytes",
+        "max_pending_operations"
+      ],
+      "additionalProperties": false
+    },
+    "ToolBinding": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "input_schema": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "output_schema": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "completion_scope": {
+          "type": "string",
+          "enum": [
+            "catalog",
+            "draft",
+            "preview",
+            "release",
+            "instance",
+            "operation",
+            "read"
+          ]
+        },
+        "required_checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          }
+        },
+        "persistence": {
+          "type": "string",
+          "enum": [
+            "recoverable",
+            "durable"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "input_schema",
+        "output_schema",
+        "completion_scope",
+        "required_checks",
+        "persistence"
+      ],
+      "additionalProperties": false
+    },
+    "PositiveRevision": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Revision"
+        },
+        {
+          "not": {
+            "const": "0"
+          }
+        }
+      ]
+    },
+    "DraftRecord": {
+      "type": "object",
+      "properties": {
+        "draft": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "content": {
+          "$ref": "#/$defs/TypedValue"
+        },
+        "semantics": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "catalog": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Dependency"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "draft",
+        "content",
+        "semantics",
+        "catalog",
+        "dependencies"
+      ],
+      "additionalProperties": false
+    },
+    "DraftEditResult": {
+      "type": "object",
+      "properties": {
+        "draft": {
+          "$ref": "#/$defs/DraftRecord"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TypedValue"
+          },
+          "minItems": 0
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ServiceError"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "draft",
+        "changes",
+        "diagnostics"
+      ],
+      "additionalProperties": false
+    },
+    "ValidationReport": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "draft": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "catalog": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "semantics": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "execution_profile": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "satisfied",
+            "requires_extension",
+            "conflict",
+            "incomplete"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TypedValue"
+          },
+          "minItems": 0
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ServiceError"
+          },
+          "minItems": 0
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TypedValue"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "reference",
+        "draft",
+        "catalog",
+        "semantics",
+        "execution_profile",
+        "outcome",
+        "checks",
+        "diagnostics",
+        "bindings"
+      ],
+      "additionalProperties": false
+    },
+    "PreviewResult": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "draft": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "validation": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "execution_profile": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "boundary": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "recipe": {
+          "$ref": "#/$defs/TypedValue"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TypedValue"
+          },
+          "minItems": 0
+        },
+        "queries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TypedValue"
+          },
+          "minItems": 0
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TypedValue"
+          },
+          "minItems": 0
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "reference",
+        "draft",
+        "validation",
+        "execution_profile",
+        "boundary",
+        "recipe",
+        "inputs",
+        "queries",
+        "results",
+        "sources"
+      ],
+      "additionalProperties": false
+    },
+    "WorldReleaseRecord": {
+      "type": "object",
+      "properties": {
+        "reference": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "draft": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "minItems": 0
+        },
+        "semantics": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Dependency"
+          },
+          "minItems": 0
+        },
+        "validation": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "preview": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "policies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/VersionRef"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "reference",
+        "draft",
+        "definitions",
+        "semantics",
+        "dependencies",
+        "validation",
+        "preview",
+        "policies"
+      ],
+      "additionalProperties": false
+    },
+    "InstanceResult": {
+      "type": "object",
+      "properties": {
+        "world": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "instance": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "branch": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "release": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "boundary": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "execution_profile": {
+          "$ref": "#/$defs/VersionRef"
+        }
+      },
+      "required": [
+        "world",
+        "instance",
+        "branch",
+        "release",
+        "boundary",
+        "execution_profile"
+      ],
+      "additionalProperties": false
+    },
+    "WorldQueryResult": {
+      "type": "object",
+      "properties": {
+        "boundary": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "semantics": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "world_time": {
+          "$ref": "#/$defs/TypedValue"
+        },
+        "view": {
+          "$ref": "#/$defs/TypedValue"
+        },
+        "answer": {
+          "$ref": "#/$defs/TypedValue"
+        },
+        "coverage": {
+          "$ref": "#/$defs/TypedValue"
+        },
+        "next_cursor": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "boundary",
+        "semantics",
+        "world_time",
+        "view",
+        "answer",
+        "coverage"
+      ],
+      "additionalProperties": false
+    },
+    "CheckpointResult": {
+      "type": "object",
+      "properties": {
+        "checkpoint": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "boundary": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "storage_profile": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "persistence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PersistenceReceipt"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "checkpoint",
+        "boundary",
+        "storage_profile",
+        "persistence"
+      ],
+      "additionalProperties": false
+    },
+    "RestoreResult": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        "checkpoint": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "execution_profile": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "storage_profile": {
+          "$ref": "#/$defs/VersionRef"
+        },
+        "persistence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PersistenceReceipt"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "target",
+        "checkpoint",
+        "execution_profile",
+        "storage_profile",
+        "persistence"
+      ],
+      "additionalProperties": false
+    },
+    "ListCapabilitiesResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ToolResult"
+        },
+        {
+          "properties": {
+            "operation": {
+              "properties": {
+                "tool": {
+                  "const": "worldloom_list_capabilities"
+                }
+              }
+            },
+            "data": {
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/CapabilityPage"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            },
+            "anyOf": [
+              {
+                "not": {
+                  "required": [
+                    "operation"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "operation": {
+                    "properties": {
+                      "status": {
+                        "const": "completed"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ]
+                  }
+                },
+                "required": [
+                  "operation"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "CompileDefinitionResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/MutationResult"
+        },
+        {
+          "properties": {
+            "operation": {
+              "properties": {
+                "tool": {
+                  "const": "worldloom_compile_definition"
+                }
+              }
+            },
+            "data": {
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/CompiledDefinition"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "properties": {
+                  "status": {
+                    "const": "completed"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "operation"
+            ],
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "RegisterDefinitionResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/MutationResult"
+        },
+        {
+          "properties": {
+            "operation": {
+              "properties": {
+                "tool": {
+                  "const": "worldloom_register_definition"
+                }
+              }
+            },
+            "data": {
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/DefinitionRecord"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "properties": {
+                  "status": {
+                    "const": "completed"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "operation"
+            ],
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "GetDefinitionResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ToolResult"
+        },
+        {
+          "properties": {
+            "operation": {
+              "properties": {
+                "tool": {
+                  "const": "worldloom_get_definition"
+                }
+              }
+            },
+            "data": {
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/DefinitionRecord"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            },
+            "anyOf": [
+              {
+                "not": {
+                  "required": [
+                    "operation"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "operation": {
+                    "properties": {
+                      "status": {
+                        "const": "completed"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ]
+                  }
+                },
+                "required": [
+                  "operation"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "CreateWorldDraftResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/MutationResult"
+        },
+        {
+          "properties": {
+            "operation": {
+              "properties": {
+                "tool": {
+                  "const": "worldloom_create_world_draft"
+                }
+              }
+            },
+            "data": {
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/DraftRecord"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "properties": {
+                  "status": {
+                    "const": "completed"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "operation"
+            ],
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "GetWorldDraftResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ToolResult"
+        },
+        {
+          "properties": {
+            "operation": {
+              "properties": {
+                "tool": {
+                  "const": "worldloom_get_world_draft"
+                }
+              }
+            },
+            "data": {
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/DraftRecord"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            },
+            "anyOf": [
+              {
+                "not": {
+                  "required": [
+                    "operation"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "operation": {
+                    "properties": {
+                      "status": {
+                        "const": "completed"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ]
+                  }
+                },
+                "required": [
+                  "operation"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "EditWorldDraftResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/MutationResult"
+        },
+        {
+          "properties": {
+            "operation": {
+              "properties": {
+                "tool": {
+                  "const": "worldloom_edit_world_draft"
+                }
+              }
+            },
+            "data": {
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/DraftEditResult"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "properties": {
+                  "status": {
+                    "const": "completed"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "operation"
+            ],
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "ValidateWorldDraftResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/MutationResult"
+        },
+        {
+          "properties": {
+            "operation": {
+              "properties": {
+                "tool": {
+                  "const": "worldloom_validate_world_draft"
+                }
+              }
+            },
+            "data": {
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/ValidationReport"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "properties": {
+                  "status": {
+                    "const": "completed"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "operation"
+            ],
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "PreviewWorldResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/MutationResult"
+        },
+        {
+          "properties": {
+            "operation": {
+              "properties": {
+                "tool": {
+                  "const": "worldloom_preview_world"
+                }
+              }
+            },
+            "data": {
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/PreviewResult"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "properties": {
+                  "status": {
+                    "const": "completed"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "operation"
+            ],
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "PublishWorldResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/MutationResult"
+        },
+        {
+          "properties": {
+            "operation": {
+              "properties": {
+                "tool": {
+                  "const": "worldloom_publish_world"
+                }
+              }
+            },
+            "data": {
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/WorldReleaseRecord"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "properties": {
+                  "status": {
+                    "const": "completed"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "operation"
+            ],
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "CreateWorldResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/MutationResult"
+        },
+        {
+          "properties": {
+            "operation": {
+              "properties": {
+                "tool": {
+                  "const": "worldloom_create_world"
+                }
+              }
+            },
+            "data": {
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/InstanceResult"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "properties": {
+                  "status": {
+                    "const": "completed"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "operation"
+            ],
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "QueryWorldResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ToolResult"
+        },
+        {
+          "properties": {
+            "operation": {
+              "properties": {
+                "tool": {
+                  "const": "worldloom_query_world"
+                }
+              }
+            },
+            "data": {
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/WorldQueryResult"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            },
+            "anyOf": [
+              {
+                "not": {
+                  "required": [
+                    "operation"
+                  ]
+                }
+              },
+              {
+                "properties": {
+                  "operation": {
+                    "properties": {
+                      "status": {
+                        "const": "completed"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ]
+                  }
+                },
+                "required": [
+                  "operation"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "CreateCheckpointResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/MutationResult"
+        },
+        {
+          "properties": {
+            "operation": {
+              "properties": {
+                "tool": {
+                  "const": "worldloom_create_checkpoint"
+                }
+              }
+            },
+            "data": {
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/CheckpointResult"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "properties": {
+                  "status": {
+                    "const": "completed"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "operation"
+            ],
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "RestoreCheckpointResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/MutationResult"
+        },
+        {
+          "properties": {
+            "operation": {
+              "properties": {
+                "tool": {
+                  "const": "worldloom_restore_checkpoint"
+                }
+              }
+            },
+            "data": {
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/RestoreResult"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "properties": {
+                  "status": {
+                    "const": "completed"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "operation"
+            ],
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "GetOperationResult": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ToolResult"
+        },
+        {
+          "if": {
+            "not": {
+              "required": [
+                "error"
+              ]
+            }
+          },
+          "then": {
+            "required": [
+              "operation"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
+

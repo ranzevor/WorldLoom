@@ -1,0 +1,21 @@
+* text=auto eol=lf
+*.png binary
+*.wae -text
+*.wlc -text
+*.wlr1 -text
+
+# Source distributions contain the platform and SDK, including tests/build/.
+/extensions export-ignore
+/worlds export-ignore
+/runs export-ignore
+/build export-ignore
+/Build export-ignore
+/WorldLoomInstall export-ignore
+hosted_worlds export-ignore
+bootstrap.json export-ignore
+auth_state.json export-ignore
+workbench.json export-ignore
+pair.pending export-ignore
+.env export-ignore
+.env.* export-ignore
+__pycache__ export-ignore

@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "source_dispatch": 2,
+  "source_runtime_installation": {
+    "catalog_enabled": true,
+    "default_rule11_source": {
+      "id_hex": "6578322d726963682d72756c65",
+      "version": 2,
+      "content_fingerprint": 702
+    },
+    "historical_rule11_source": {
+      "id_hex": "6578322d726963682d72756c65",
+      "version": 1,
+      "content_fingerprint": 701
+    },
+    "captured_entries": 3,
+    "note": "source v2 default has no new fields before migration; active v1 resolves exact historical entry"
+  },
+  "cases": [
+    {
+      "base_name": "fork-2-remove-old-dependency",
+      "name": "exact-fork-2-remove-old-dependency"
+    },
+    {
+      "base_name": "fork-2-retained-old-dependency",
+      "name": "exact-fork-2-retained-old-dependency"
+    },
+    {
+      "base_name": "fork-3-remove-old-dependency",
+      "name": "exact-fork-3-remove-old-dependency"
+    },
+    {
+      "base_name": "fork-3-retained-old-dependency",
+      "name": "exact-fork-3-retained-old-dependency"
+    },
+    {
+      "base_name": "fork-4-remove-old-dependency",
+      "name": "exact-fork-4-remove-old-dependency"
+    },
+    {
+      "base_name": "fork-4-retained-old-dependency",
+      "name": "exact-fork-4-retained-old-dependency"
+    },
+    {
+      "base_name": "root-2-remove-old-dependency",
+      "name": "exact-root-2-remove-old-dependency"
+    },
+    {
+      "base_name": "root-2-retained-old-dependency",
+      "name": "exact-root-2-retained-old-dependency"
+    },
+    {
+      "base_name": "root-3-remove-old-dependency",
+      "name": "exact-root-3-remove-old-dependency"
+    },
+    {
+      "base_name": "root-3-retained-old-dependency",
+      "name": "exact-root-3-retained-old-dependency"
+    },
+    {
+      "base_name": "root-4-remove-old-dependency",
+      "name": "exact-root-4-remove-old-dependency"
+    },
+    {
+      "base_name": "root-4-retained-old-dependency",
+      "name": "exact-root-4-retained-old-dependency"
+    }
+  ],
+  "artifacts": [
+    {
+      "relative": "exact-fork-2-remove-old-dependency/scenario-1-step-1.wlc",
+      "bytes": 4353
+    },
+    {
+      "relative": "exact-fork-2-remove-old-dependency/scenario-2-step-1.wlc",
+      "bytes": 4353
+    },
+    {
+      "relative": "exact-fork-2-remove-old-dependency/scenario-2-step-2.wlc",
+      "bytes": 4919
+    },
+    {
+      "relative": "exact-fork-2-remove-old-dependency/scenario-3-step-1.wlc",
+      "bytes": 4091
+    },
+    {
+      "relative": "exact-fork-2-remove-old-dependency/source.wlc",
+      "bytes": 3243
+    },
+    {
+      "relative": "exact-fork-2-remove-old-dependency/target-first.wlc",
+      "bytes": 3436
+    },
+    {
+      "relative": "exact-fork-2-remove-old-dependency/target-first.wlj",
+      "bytes": 3468
+    },
+    {
+      "relative": "exact-fork-2-remove-old-dependency/plan2.raw",
+      "bytes": 5258
+    },
+    {
+      "relative": "exact-fork-2-retained-old-dependency/scenario-1-step-1.wlc",
+      "bytes": 4366
+    },
+    {
+      "relative": "exact-fork-2-retained-old-dependency/scenario-2-step-1.wlc",
+      "bytes": 4366
+    },
+    {
+      "relative": "exact-fork-2-retained-old-dependency/scenario-2-step-2.wlc",
+      "bytes": 4932
+    },
+    {
+      "relative": "exact-fork-2-retained-old-dependency/scenario-3-step-1.wlc",
+      "bytes": 4104
+    },
+    {
+      "relative": "exact-fork-2-retained-old-dependency/source.wlc",
+      "bytes": 3243
+    },
+    {
+      "relative": "exact-fork-2-retained-old-dependency/target-first.wlc",
+      "bytes": 3449
+    },
+    {
+      "relative": "exact-fork-2-retained-old-dependency/target-first.wlj",
+      "bytes": 3481
+    },
+    {
+      "relative": "exact-fork-2-retained-old-dependency/plan2.raw",
+      "bytes": 5123
+    },
+    {
+      "relative": "exact-fork-3-remove-old-dependency/scenario-1-step-1.wlc",
+      "bytes": 5549
+    },
+    {
+      "relative": "exact-fork-3-remove-old-dependency/scenario-1-step-2.wlc",
+      "bytes": 6377
+    },
+    {
+      "relative": "exact-fork-3-remove-old-dependency/scenario-2-step-1.wlc",
+      "bytes": 5287
+    },
+    {
+      "relative": "exact-fork-3-remove-old-dependency/scenario-3-step-1.wlc",
+      "bytes": 5287
+    },
+    {
+      "relative": "exact-fork-3-remove-old-dependency/source.wlc",
+      "bytes": 4528
+    },
+    {
+      "relative": "exact-fork-3-remove-old-dependency/target-first.wlc",
+      "bytes": 4721
+    },
+    {
+      "relative": "exact-fork-3-remove-old-dependency/target-first.wlj",
+      "bytes": 4753
+    },
+    {
+      "relative": "exact-fork-3-remove-old-dependency/plan2.raw",
+      "bytes": 5258
+    },
+    {
+      "relative": "exact-fork-3-retained-old-dependency/scenario-1-step-1.wlc",
+      "bytes": 5562
+    },
+    {
+      "relative": "exact-fork-3-retained-old-dependency/scenario-1-step-2.wlc",
+      "bytes": 6390
+    },
+    {
+      "relative": "exact-fork-3-retained-old-dependency/scenario-2-step-1.wlc",
+      "bytes": 5300
+    },
+    {
+      "relative": "exact-fork-3-retained-old-dependency/scenario-3-step-1.wlc",
+      "bytes": 5300
+    },
+    {
+      "relative": "exact-fork-3-retained-old-dependency/source.wlc",
+      "bytes": 4528
+    },
+    {
+      "relative": "exact-fork-3-retained-old-dependency/target-first.wlc",
+      "bytes": 4734
+    },
+    {
+      "relative": "exact-fork-3-retained-old-dependency/target-first.wlj",
+      "bytes": 4766
+    },
+    {
+      "relative": "exact-fork-3-retained-old-dependency/plan2.raw",
+      "bytes": 5123
+    },
+    {
+      "relative": "exact-fork-4-remove-old-dependency/scenario-1-step-1.wlc",
+      "bytes": 6745
+    },
+    {
+      "relative": "exact-fork-4-remove-old-dependency/scenario-1-step-2.wlc",
+      "bytes": 7573
+    },
+    {
+      "relative": "exact-fork-4-remove-old-dependency/scenario-2-step-1.wlc",
+      "bytes": 6745
+    },
+    {
+      "relative": "exact-fork-4-remove-old-dependency/scenario-2-step-2.wlc",
+      "bytes": 7311
+    },
+    {
+      "relative": "exact-fork-4-remove-old-dependency/scenario-3-step-1.wlc",
+      "bytes": 6483
+    },
+    {
+      "relative": "exact-fork-4-remove-old-dependency/source.wlc",
+      "bytes": 5724
+    },
+    {
+      "relative": "exact-fork-4-remove-old-dependency/target-first.wlc",
+      "bytes": 5917
+    },
+    {
+      "relative": "exact-fork-4-remove-old-dependency/target-first.wlj",
+      "bytes": 5949
+    },
+    {
+      "relative": "exact-fork-4-remove-old-dependency/plan2.raw",
+      "bytes": 5634
+    },
+    {
+      "relative": "exact-fork-4-retained-old-dependency/scenario-1-step-1.wlc",
+      "bytes": 6758
+    },
+    {
+      "relative": "exact-fork-4-retained-old-dependency/scenario-1-step-2.wlc",
+      "bytes": 7586
+    },
+    {
+      "relative": "exact-fork-4-retained-old-dependency/scenario-2-step-1.wlc",
+      "bytes": 6758
+    },
+    {
+      "relative": "exact-fork-4-retained-old-dependency/scenario-2-step-2.wlc",
+      "bytes": 7324
+    },
+    {
+      "relative": "exact-fork-4-retained-old-dependency/scenario-3-step-1.wlc",
+      "bytes": 6496
+    },
+    {
+      "relative": "exact-fork-4-retained-old-dependency/source.wlc",
+      "bytes": 5724
+    },
+    {
+      "relative": "exact-fork-4-retained-old-dependency/target-first.wlc",
+      "bytes": 5930
+    },
+    {
+      "relative": "exact-fork-4-retained-old-dependency/target-first.wlj",
+      "bytes": 5962
+    },
+    {
+      "relative": "exact-fork-4-retained-old-dependency/plan2.raw",
+      "bytes": 5499
+    },
+    {
+      "relative": "exact-root-2-remove-old-dependency/scenario-1-step-1.wlc",
+      "bytes": 4192
+    },
+    {
+      "relative": "exact-root-2-remove-old-dependency/scenario-2-step-1.wlc",
+      "bytes": 4192
+    },
+    {
+      "relative": "exact-root-2-remove-old-dependency/scenario-2-step-2.wlc",
+      "bytes": 4758
+    },
+    {
+      "relative": "exact-root-2-remove-old-dependency/scenario-3-step-1.wlc",
+      "bytes": 3930
+    },
+    {
+      "relative": "exact-root-2-remove-old-dependency/source.wlc",
+      "bytes": 3082
+    },
+    {
+      "relative": "exact-root-2-remove-old-dependency/target-first.wlc",
+      "bytes": 3275
+    },
+    {
+      "relative": "exact-root-2-remove-old-dependency/target-first.wlj",
+      "bytes": 3307
+    },
+    {
+      "relative": "exact-root-2-remove-old-dependency/plan2.raw",
+      "bytes": 5258
+    },
+    {
+      "relative": "exact-root-2-retained-old-dependency/scenario-1-step-1.wlc",
+      "bytes": 4205
+    },
+    {
+      "relative": "exact-root-2-retained-old-dependency/scenario-2-step-1.wlc",
+      "bytes": 4205
+    },
+    {
+      "relative": "exact-root-2-retained-old-dependency/scenario-2-step-2.wlc",
+      "bytes": 4771
+    },
+    {
+      "relative": "exact-root-2-retained-old-dependency/scenario-3-step-1.wlc",
+      "bytes": 3943
+    },
+    {
+      "relative": "exact-root-2-retained-old-dependency/source.wlc",
+      "bytes": 3082
+    },
+    {
+      "relative": "exact-root-2-retained-old-dependency/target-first.wlc",
+      "bytes": 3288
+    },
+    {
+      "relative": "exact-root-2-retained-old-dependency/target-first.wlj",
+      "bytes": 3320
+    },
+    {
+      "relative": "exact-root-2-retained-old-dependency/plan2.raw",
+      "bytes": 5123
+    },
+    {
+      "relative": "exact-root-3-remove-old-dependency/scenario-1-step-1.wlc",
+      "bytes": 5388
+    },
+    {
+      "relative": "exact-root-3-remove-old-dependency/scenario-1-step-2.wlc",
+      "bytes": 6216
+    },
+    {
+      "relative": "exact-root-3-remove-old-dependency/scenario-2-step-1.wlc",
+      "bytes": 5126
+    },
+    {
+      "relative": "exact-root-3-remove-old-dependency/scenario-3-step-1.wlc",
+      "bytes": 5126
+    },
+    {
+      "relative": "exact-root-3-remove-old-dependency/source.wlc",
+      "bytes": 4367
+    },
+    {
+      "relative": "exact-root-3-remove-old-dependency/target-first.wlc",
+      "bytes": 4560
+    },
+    {
+      "relative": "exact-root-3-remove-old-dependency/target-first.wlj",
+      "bytes": 4592
+    },
+    {
+      "relative": "exact-root-3-remove-old-dependency/plan2.raw",
+      "bytes": 5258
+    },
+    {
+      "relative": "exact-root-3-retained-old-dependency/scenario-1-step-1.wlc",
+      "bytes": 5401
+    },
+    {
+      "relative": "exact-root-3-retained-old-dependency/scenario-1-step-2.wlc",
+      "bytes": 6229
+    },
+    {
+      "relative": "exact-root-3-retained-old-dependency/scenario-2-step-1.wlc",
+      "bytes": 5139
+    },
+    {
+      "relative": "exact-root-3-retained-old-dependency/scenario-3-step-1.wlc",
+      "bytes": 5139
+    },
+    {
+      "relative": "exact-root-3-retained-old-dependency/source.wlc",
+      "bytes": 4367
+    },
+    {
+      "relative": "exact-root-3-retained-old-dependency/target-first.wlc",
+      "bytes": 4573
+    },
+    {
+      "relative": "exact-root-3-retained-old-dependency/target-first.wlj",
+      "bytes": 4605
+    },
+    {
+      "relative": "exact-root-3-retained-old-dependency/plan2.raw",
+      "bytes": 5123
+    },
+    {
+      "relative": "exact-root-4-remove-old-dependency/scenario-1-step-1.wlc",
+      "bytes": 6584
+    },
+    {
+      "relative": "exact-root-4-remove-old-dependency/scenario-1-step-2.wlc",
+      "bytes": 7412
+    },
+    {
+      "relative": "exact-root-4-remove-old-dependency/scenario-2-step-1.wlc",
+      "bytes": 6584
+    },
+    {
+      "relative": "exact-root-4-remove-old-dependency/scenario-2-step-2.wlc",
+      "bytes": 7150
+    },
+    {
+      "relative": "exact-root-4-remove-old-dependency/scenario-3-step-1.wlc",
+      "bytes": 6322
+    },
+    {
+      "relative": "exact-root-4-remove-old-dependency/source.wlc",
+      "bytes": 5563
+    },
+    {
+      "relative": "exact-root-4-remove-old-dependency/target-first.wlc",
+      "bytes": 5756
+    },
+    {
+      "relative": "exact-root-4-remove-old-dependency/target-first.wlj",
+      "bytes": 5788
+    },
+    {
+      "relative": "exact-root-4-remove-old-dependency/plan2.raw",
+      "bytes": 5634
+    },
+    {
+      "relative": "exact-root-4-retained-old-dependency/scenario-1-step-1.wlc",
+      "bytes": 6597
+    },
+    {
+      "relative": "exact-root-4-retained-old-dependency/scenario-1-step-2.wlc",
+      "bytes": 7425
+    },
+    {
+      "relative": "exact-root-4-retained-old-dependency/scenario-2-step-1.wlc",
+      "bytes": 6597
+    },
+    {
+      "relative": "exact-root-4-retained-old-dependency/scenario-2-step-2.wlc",
+      "bytes": 7163
+    },
+    {
+      "relative": "exact-root-4-retained-old-dependency/scenario-3-step-1.wlc",
+      "bytes": 6335
+    },
+    {
+      "relative": "exact-root-4-retained-old-dependency/source.wlc",
+      "bytes": 5563
+    },
+    {
+      "relative": "exact-root-4-retained-old-dependency/target-first.wlc",
+      "bytes": 5769
+    },
+    {
+      "relative": "exact-root-4-retained-old-dependency/target-first.wlj",
+      "bytes": 5801
+    },
+    {
+      "relative": "exact-root-4-retained-old-dependency/plan2.raw",
+      "bytes": 5499
+    }
+  ]
+}
